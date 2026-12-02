@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>TS EQUIPEMENTS – Équipements Football &amp; Basketball</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="TS EQUIPEMENTS – Équipements Football &amp; Basketball professionnels certifiés. Lomé &amp; Vogan, Togo.">
+<meta property="og:title" content="TS EQUIPEMENTS – Football &amp; Basketball">
+<meta property="og:description" content="TS EQUIPEMENTS – Équipements Football &amp; Basketball professionnels certifiés. Lomé &amp; Vogan, Togo.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TS EQUIPEMENTS">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://www.ts-equipements.com/">
+<meta property="og:image" content="https://www.ts-equipements.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b2a6f">
+<link rel="canonical" href="https://www.ts-equipements.com/">
+<link rel="icon" href="assets/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/accueil.css">
+<link rel="stylesheet" href="css/theme-neon.css">
+<link rel="stylesheet" href="css/mobile.css">
+</head>
+<body>
+
+<!-- ════ MODAL PANIER ════ -->
+<div class="cart-modal-overlay" id="cart-modal-overlay" onclick="if(event.target===this)closeCartModal()">
+  <div class="cart-modal">
+    <div class="cart-modal-head">
+      <h3>🛒 Mon Panier</h3>
+      <button class="cart-modal-close" onclick="closeCartModal()" aria-label="Fermer">&times;</button>
+    </div>
+    <div class="cart-modal-body" id="cart-modal-body">
+      <div class="cart-empty"><span>🛒</span>Votre panier est vide.<br>Ajoutez des maillots TS depuis la galerie.</div>
+    </div>
+    <div class="cart-modal-foot" id="cart-modal-foot" style="display:none;">
+      <div class="cart-total">
+        <span>Total :</span>
+        <strong id="cart-modal-total">0</strong>
+      </div>
+      <button class="cart-send-btn" onclick="sendCartWhatsApp()">💬 Envoyer sur WhatsApp</button>
+      <button class="cart-clear-btn" onclick="clearCart()">🗑 Vider le panier</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">✔ Produit ajouté au panier !</div>
+
+<!-- ════ HEADER ════ -->
+<header>
+  <div class="logo-box">
+    <img src="assets/logo-ts-3d.webp" alt="Logo TS EQUIPEMENTS">
+    <!-- Marque : plaque [TS noir dans carré rouge][ÉQUIPEMENTS chrome 3D] + devise -->
+    <div class="ts-marque" role="img" aria-label="TS Équipements">
+      <div class="ts-plaque" aria-hidden="true"><span class="ts-box"><span class="ts-ts" data-t="TS">TS</span></span><span class="ts-eq" data-t="ÉQUIPEMENTS">ÉQUIPEMENTS</span></div>
+    </div>
+  </div>
+  <div class="burger" id="burger" role="button" tabindex="0" aria-label="Menu">
+    <div></div><div></div><div></div>
+  </div>
+  <nav>
+    <div class="nav-links" id="nav-links">
+      <a href="pages/football.html">⚽ Football</a>
+      <a href="pages/basketball.html">🏀 Basketball</a>
+      <a href="#products">Produits</a>
+      <a href="#bestsellers">Top Ventes</a>
+      <a href="#godasses">👟 Godasses</a>
+      <a href="#social">Social</a>
+      <a href="#galerie-ts">Galerie TS</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="cart-btn" aria-label="Panier" onclick="openCartModal()">🛒 Panier <span id="cart-count">0</span></button>
+  </nav>
+</header>
+
+<!-- ════ HERO ════ -->
+<section class="hero">
+  <!-- FIX : background-image correctement renseigné -->
+  <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?auto=format&fit=crop&w=1600&q=80')"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <img src="assets/logo-ts-3d.webp" alt="TS EQUIPEMENTS" class="hero-logo">
+    <span class="hero-tag">🌍 Spécialiste Sportif – Togo &amp; international</span>
+
+    <!-- Logo stylisé : [TS jaune][ÉQUIPEMENTS noir] + FOOTBALL & BASKET jaune -->
+    <h1 class="hero-brand">
+      <span class="ts-marque hero-marque">
+        <span class="ts-plaque"><span class="ts-box"><span class="ts-ts" data-t="TS">TS</span></span><span class="ts-eq" data-t="ÉQUIPEMENTS">ÉQUIPEMENTS</span></span>
+        <span class="ts-devise"><span class="ts-griffe g" aria-hidden="true"></span><span>Vous rendre élégant c'est notre devoir</span><span class="ts-griffe d" aria-hidden="true"></span></span>
+      </span>
+      <span class="hb-sport">FOOTBALL &amp; BASKET</span>
+    </h1>
+
+    <p>Matériel certifié pour clubs, académies et sportifs de haut niveau. Disponible à Lomé et Vogan.</p>
+    <div class="hero-ctas">
+      <a href="#products" class="btn-primary">🏆 Voir nos équipements</a>
+      <a href="https://wa.me/22892747464" target="_blank" rel="noopener" class="btn-whatsapp">💬 Commander sur WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item"><h3>2</h3><p>Boutiques au Togo</p></div>
+  <div class="stat-item"><h3>500+</h3><p>Clubs équipés</p></div>
+  <div class="stat-item"><h3>15+</h3><p>Pays livrés</p></div>
+  <div class="stat-item"><h3>100%</h3><p>Produits certifiés</p></div>
+</div>
+
+<!-- NOS SPORTS -->
+<section class="section" id="sports">
+  <div class="section-header">
+    <span class="eyebrow">Nos disciplines</span>
+    <h2>CHOISISSEZ <span>VOTRE</span> SPORT</h2>
+    <p>Des équipements taillés pour la performance. Football ou Basketball, on vous couvre.</p>
+  </div>
+  <div class="sports-grid">
+    <a href="pages/football.html" class="sport-card">
+      <div class="sport-card-bg" style="background-image:url('assets/stade-football.webp');background-position:center 35%"></div>
+      <div class="sport-card-overlay"></div>
+      <div class="sport-card-content">
+        <h3>⚽ Football</h3>
+        <p>Chaussures, ballons, tenues et équipements d'entraînement professionnels.</p>
+        <span class="sport-card-link">Voir le catalogue →</span>
+      </div>
+    </a>
+    <a href="pages/basketball.html" class="sport-card">
+      <div class="sport-card-bg" style="background-image:url('https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=80')"></div>
+      <div class="sport-card-overlay"></div>
+      <div class="sport-card-content">
+        <h3>🏀 Basketball</h3>
+        <p>Ballons officiels, chaussures indoor et protections haute performance.</p>
+        <span class="sport-card-link">Voir le catalogue →</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ══ PRODUITS PHARES ══ -->
+<section class="section" id="products" style="background:linear-gradient(160deg,#eef0f2 0%,#d3d8dd 45%,#e6e9ec 70%,#c9ced4 100%);">
+  <div class="section-header">
+    <span class="eyebrow">Sélection premium</span>
+    <h2>PRODUITS <span>PHARES</span></h2>
+    <p>Nos best-sellers choisis par les clubs et athlètes professionnels d'Afrique.</p>
+  </div>
+  <div class="product-carousel" data-catalogue="accueil" data-base="">
+  </div><!-- /product-carousel -->
+</section>
+
+<!-- AVANTAGES -->
+<div class="advantages-strip">
+  <div class="adv-item"><div class="adv-icon">🏅</div><h3>Produits certifiés</h3><p>Qualité pro homologuée</p></div>
+  <div class="adv-item"><div class="adv-icon">🚚</div><h3>Livraison rapide</h3><p>Partout en Afrique</p></div>
+  <div class="adv-item"><div class="adv-icon">📱</div><h3>Paiement sécurisé</h3><p>Mobile Money &amp; Carte</p></div>
+  <div class="adv-item"><div class="adv-icon">🤝</div><h3>Support clubs</h3><p>Accompagnement des équipes</p></div>
+</div>
+
+<!-- MARQUES -->
+<div class="brands-strip">
+  <span class="brand-name">Nike</span>
+  <span class="brand-name">Adidas</span>
+  <span class="brand-name">Puma</span>
+  <span class="brand-name">Under Armour</span>
+  <span class="brand-name">Mitre</span>
+  <span class="brand-name">Select</span>
+</div>
+
+<!-- ══ ARTICLES LES PLUS VENDUS ══ -->
+<section class="bestsellers" id="bestsellers">
+  <div class="section-header">
+    <span class="eyebrow">Best-sellers</span>
+    <h2>ARTICLES LES PLUS <span>VENDUS</span></h2>
+    <p>Survolez pour mettre en pause — nos produits les plus demandés par nos clients</p>
+  </div>
+  <div class="scroll-track-wrap">
+    <div class="scroll-track">
+      <div class="bs-card"><div class="bs-img"><img src="assets/accessoires.webp"               alt="Accessoires"      onerror="this.parentElement.innerHTML='<span style=font-size:2rem>🎽</span>'" loading="lazy" decoding="async"></div><div class="bs-label">Accessoires</div></div>
+      <div class="bs-card"><div class="bs-img"><img src="assets/chaussette.webp"                alt="Chaussettes"      onerror="this.parentElement.innerHTML='<span style=font-size:2rem>🧦</span>'" loading="lazy" decoding="async"></div><div class="bs-label">Chaussettes</div></div>
+      <div class="bs-card"><div class="bs-img"><img src="assets/chevilliere.webp"               alt="Chevillière"      onerror="this.parentElement.innerHTML='<span style=font-size:2rem>🦶</span>'" loading="lazy" decoding="async"></div><div class="bs-label">Chevillière</div></div>
+      <div class="bs-card"><div class="bs-img"><img src="assets/gel-douche-adidas.webp"         alt="Gel douche Adidas" onerror="this.parentElement.innerHTML='<span style=font-size:2rem>🧴</span>'" loading="lazy" decoding="async"></div><div class="bs-label">Gel douche</div></div>
+      <div class="bs-card"><div class="bs-img"><img src="assets/medaillen.webp"                 alt="Médailles"        onerror="this.parentElement.innerHTML='<span style=font-size:2rem>🏅</span>'" loading="lazy" decoding="async"></div><div class="bs-label">Médailles</div></div>
+      <div class="bs-card"><div class="bs-img"><img src="assets/piquets-de-slalom.webp"         alt="Piquets slalom"   onerror="this.parentElement.innerHTML='<span style=font-size:2rem>🔰</span>'" loading="lazy" decoding="async"></div><div class="bs-label">Piquets Slalom</div></div>
+      <div class="bs-card"><div class="bs-img"><img src="assets/protege-tibias-1.webp"          alt="Protège-tibias 1" onerror="this.parentElement.innerHTML='<span style=font-size:2rem>🦵</span>'" loading="lazy" decoding="async"></div><div class="bs-label">Protège-tibias</div></div>
+      <div class="bs-card"><div class="bs-img"><img src="assets/protege-tibias.webp"            alt="Protège-tibias Pro" onerror="this.parentElement.innerHTML='<span style=font-size:2rem>🦵</span>'" loading="lazy" decoding="async"></div><div class="bs-label">Protège-tibias Pro</div></div>
+      <div class="bs-card"><div class="bs-img"><img src="assets/tableau-d-affichage-score-z.webp" alt="Tableau Score Z" onerror="this.parentElement.innerHTML='<span style=font-size:2rem>📋</span>'" loading="lazy" decoding="async"></div><div class="bs-label">Tableau Score Z</div></div>
+      <div class="bs-card"><div class="bs-img"><img src="assets/tableau-d-affichage-score-x.webp" alt="Tableau Score X" onerror="this.parentElement.innerHTML='<span style=font-size:2rem>📋</span>'" loading="lazy" decoding="async"></div><div class="bs-label">Tableau Score X</div></div>
+      <div class="bs-card"><div class="bs-img"><img src="assets/trophee.webp"                   alt="Trophée"          onerror="this.parentElement.innerHTML='<span style=font-size:2rem>🏆</span>'" loading="lazy" decoding="async"></div><div class="bs-label">Trophées</div></div>
+      <!-- Duplicata pour boucle infinie seamless -->
+      <div class="bs-card"><div class="bs-img"><img src="assets/accessoires.webp"               alt="Accessoires" loading="lazy" decoding="async"></div><div class="bs-label">Accessoires</div></div>
+      <div class="bs-card"><div class="bs-img"><img src="assets/chaussette.webp"                alt="Chaussettes" loading="lazy" decoding="async"></div><div class="bs-label">Chaussettes</div></div>
+      <div class="bs-card"><div class="bs-img"><img src="assets/chevilliere.webp"               alt="Chevillière" loading="lazy" decoding="async"></div><div class="bs-label">Chevillière</div></div>
+      <div class="bs-card"><div class="bs-img"><img src="assets/gel-douche-adidas.webp"         alt="Gel douche" loading="lazy" decoding="async"></div><div class="bs-label">Gel douche</div></div>
+      <div class="bs-card"><div class="bs-img"><img src="assets/medaillen.webp"                 alt="Médailles" loading="lazy" decoding="async"></div><div class="bs-label">Médailles</div></div>
+      <div class="bs-card"><div class="bs-img"><img src="assets/piquets-de-slalom.webp"         alt="Piquets slalom" loading="lazy" decoding="async"></div><div class="bs-label">Piquets Slalom</div></div>
+      <div class="bs-card"><div class="bs-img"><img src="assets/protege-tibias-1.webp"          alt="Protège-tibias 1" loading="lazy" decoding="async"></div><div class="bs-label">Protège-tibias</div></div>
+      <div class="bs-card"><div class="bs-img"><img src="assets/protege-tibias.webp"            alt="Protège-tibias Pro" loading="lazy" decoding="async"></div><div class="bs-label">Protège-tibias Pro</div></div>
+      <div class="bs-card"><div class="bs-img"><img src="assets/tableau-d-affichage-score-z.webp" alt="Tableau Z" loading="lazy" decoding="async"></div><div class="bs-label">Tableau Score Z</div></div>
+      <div class="bs-card"><div class="bs-img"><img src="assets/tableau-d-affichage-score-x.webp" alt="Tableau X" loading="lazy" decoding="async"></div><div class="bs-label">Tableau Score X</div></div>
+      <div class="bs-card"><div class="bs-img"><img src="assets/trophee.webp"                   alt="Trophée" loading="lazy" decoding="async"></div><div class="bs-label">Trophées</div></div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:36px;">
+    <a href="https://wa.me/22892747464" target="_blank" rel="noopener" class="btn-primary btn-wa-vert" style="display:inline-flex;">💬 Commander via WhatsApp</a>
+  </div>
+</section>
+
+<!-- ══ GODASSES – CHAUSSURES DE SPORT ══ -->
+<section class="godasses-section" id="godasses">
+  <div class="section-header">
+    <span class="eyebrow">👟 Sneakers & Crampons</span>
+    <h2>NOS <span>GODASSES</span> DE SPORT</h2>
+    <p>Adidas, Nike, Puma — filtrez par marque et trouvez la paire qui vous correspond</p>
+  </div>
+
+  <!-- Onglets marques -->
+  <div class="brand-tabs">
+    <button class="brand-tab active" data-target="adidas" onclick="switchBrand('adidas',this)">
+      <span>⚡ Adidas</span>
+      <span class="tab-count">18</span>
+    </button>
+    <button class="brand-tab" data-target="nike" onclick="switchBrand('nike',this)">
+      <span>✔ Nike</span>
+      <span class="tab-count">14</span>
+    </button>
+    <button class="brand-tab" data-target="puma" onclick="switchBrand('puma',this)">
+      <span>🐆 Puma</span>
+      <span class="tab-count">6</span>
+    </button>
+  </div>
+
+  <!-- ── TRACK ADIDAS ── -->
+  <div class="shoe-scroll-wrap">
+    <div class="shoe-track animate-adidas active-track" data-brand="adidas" id="track-adidas">
+      <!-- 18 paires Adidas originales -->
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-1.webp" alt="Adidas 1" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°1</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°1')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-2.webp" alt="Adidas 2" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°2</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°2')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-3.webp" alt="Adidas 3" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°3</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°3')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-4.webp" alt="Adidas 4" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°4</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°4')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-5.webp" alt="Adidas 5" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°5</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°5')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-6.webp" alt="Adidas 6" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°6</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°6')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-7.webp" alt="Adidas 7" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°7</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°7')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-8.webp" alt="Adidas 8" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°8</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°8')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-9.webp" alt="Adidas 9" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°9</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°9')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-10.webp" alt="Adidas 10" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°10</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°10')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-11.webp" alt="Adidas 11" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°11</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°11')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-12.webp" alt="Adidas 12" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°12</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°12')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-13.webp" alt="Adidas 13" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°13</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°13')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-14.webp" alt="Adidas 14" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°14</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°14')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-15.webp" alt="Adidas 15" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°15</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°15')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-16.webp" alt="Adidas 16" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°16</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°16')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-17.webp" alt="Adidas 17" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°17</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°17')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-18.webp" alt="Adidas 18" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°18</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°18')">🛒 Commander</button></div></div>
+      <!-- Duplicata seamless pour boucle infinie -->
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-1.webp" alt="Adidas 1" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°1</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°1')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-2.webp" alt="Adidas 2" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°2</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°2')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-3.webp" alt="Adidas 3" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°3</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°3')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-4.webp" alt="Adidas 4" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°4</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°4')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-5.webp" alt="Adidas 5" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°5</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°5')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-6.webp" alt="Adidas 6" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°6</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°6')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-7.webp" alt="Adidas 7" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°7</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°7')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-8.webp" alt="Adidas 8" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°8</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°8')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-9.webp" alt="Adidas 9" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°9</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°9')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-10.webp" alt="Adidas 10" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°10</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°10')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-11.webp" alt="Adidas 11" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°11</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°11')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-12.webp" alt="Adidas 12" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°12</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°12')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-13.webp" alt="Adidas 13" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°13</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°13')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-14.webp" alt="Adidas 14" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°14</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°14')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-15.webp" alt="Adidas 15" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°15</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°15')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-16.webp" alt="Adidas 16" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°16</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°16')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-17.webp" alt="Adidas 17" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°17</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°17')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/adidas-18.webp" alt="Adidas 18" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge adidas">Adidas</span><div class="shoe-name">Modèle N°18</div><button class="shoe-cta" onclick="addShoeToCart('Adidas – Modèle N°18')">🛒 Commander</button></div></div>
+    </div>
+
+    <!-- ── TRACK NIKE ── -->
+    <div class="shoe-track animate-nike" data-brand="nike" id="track-nike">
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/nike-1.webp" alt="Nike 1" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge nike">Nike</span><div class="shoe-name">Modèle N°1</div><button class="shoe-cta" onclick="addShoeToCart('Nike – Modèle N°1')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/nike-2.webp" alt="Nike 2" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge nike">Nike</span><div class="shoe-name">Modèle N°2</div><button class="shoe-cta" onclick="addShoeToCart('Nike – Modèle N°2')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/nike-3.webp" alt="Nike 3" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge nike">Nike</span><div class="shoe-name">Modèle N°3</div><button class="shoe-cta" onclick="addShoeToCart('Nike – Modèle N°3')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/nike-4.webp" alt="Nike 4" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge nike">Nike</span><div class="shoe-name">Modèle N°4</div><button class="shoe-cta" onclick="addShoeToCart('Nike – Modèle N°4')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/nike-5.webp" alt="Nike 5" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge nike">Nike</span><div class="shoe-name">Modèle N°5</div><button class="shoe-cta" onclick="addShoeToCart('Nike – Modèle N°5')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/nike-6.webp" alt="Nike 6" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge nike">Nike</span><div class="shoe-name">Modèle N°6</div><button class="shoe-cta" onclick="addShoeToCart('Nike – Modèle N°6')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/nike-7.webp" alt="Nike 7" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge nike">Nike</span><div class="shoe-name">Modèle N°7</div><button class="shoe-cta" onclick="addShoeToCart('Nike – Modèle N°7')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/nike-8.webp" alt="Nike 8" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge nike">Nike</span><div class="shoe-name">Modèle N°8</div><button class="shoe-cta" onclick="addShoeToCart('Nike – Modèle N°8')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/nike-9.webp" alt="Nike 9" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge nike">Nike</span><div class="shoe-name">Modèle N°9</div><button class="shoe-cta" onclick="addShoeToCart('Nike – Modèle N°9')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/nike-10.webp" alt="Nike 10" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge nike">Nike</span><div class="shoe-name">Modèle N°10</div><button class="shoe-cta" onclick="addShoeToCart('Nike – Modèle N°10')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/nike-11.webp" alt="Nike 11" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge nike">Nike</span><div class="shoe-name">Modèle N°11</div><button class="shoe-cta" onclick="addShoeToCart('Nike – Modèle N°11')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/nike-12.webp" alt="Nike 12" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge nike">Nike</span><div class="shoe-name">Modèle N°12</div><button class="shoe-cta" onclick="addShoeToCart('Nike – Modèle N°12')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/nike-13.webp" alt="Nike 13" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge nike">Nike</span><div class="shoe-name">Modèle N°13</div><button class="shoe-cta" onclick="addShoeToCart('Nike – Modèle N°13')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/nike-14.webp" alt="Nike 14" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge nike">Nike</span><div class="shoe-name">Modèle N°14</div><button class="shoe-cta" onclick="addShoeToCart('Nike – Modèle N°14')">🛒 Commander</button></div></div>
+      <!-- Duplicata seamless -->
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/nike-1.webp" alt="Nike 1" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge nike">Nike</span><div class="shoe-name">Modèle N°1</div><button class="shoe-cta" onclick="addShoeToCart('Nike – Modèle N°1')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/nike-2.webp" alt="Nike 2" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge nike">Nike</span><div class="shoe-name">Modèle N°2</div><button class="shoe-cta" onclick="addShoeToCart('Nike – Modèle N°2')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/nike-3.webp" alt="Nike 3" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge nike">Nike</span><div class="shoe-name">Modèle N°3</div><button class="shoe-cta" onclick="addShoeToCart('Nike – Modèle N°3')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/nike-4.webp" alt="Nike 4" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge nike">Nike</span><div class="shoe-name">Modèle N°4</div><button class="shoe-cta" onclick="addShoeToCart('Nike – Modèle N°4')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/nike-5.webp" alt="Nike 5" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge nike">Nike</span><div class="shoe-name">Modèle N°5</div><button class="shoe-cta" onclick="addShoeToCart('Nike – Modèle N°5')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/nike-6.webp" alt="Nike 6" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge nike">Nike</span><div class="shoe-name">Modèle N°6</div><button class="shoe-cta" onclick="addShoeToCart('Nike – Modèle N°6')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/nike-7.webp" alt="Nike 7" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge nike">Nike</span><div class="shoe-name">Modèle N°7</div><button class="shoe-cta" onclick="addShoeToCart('Nike – Modèle N°7')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/nike-8.webp" alt="Nike 8" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge nike">Nike</span><div class="shoe-name">Modèle N°8</div><button class="shoe-cta" onclick="addShoeToCart('Nike – Modèle N°8')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/nike-9.webp" alt="Nike 9" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge nike">Nike</span><div class="shoe-name">Modèle N°9</div><button class="shoe-cta" onclick="addShoeToCart('Nike – Modèle N°9')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/nike-10.webp" alt="Nike 10" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge nike">Nike</span><div class="shoe-name">Modèle N°10</div><button class="shoe-cta" onclick="addShoeToCart('Nike – Modèle N°10')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/nike-11.webp" alt="Nike 11" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge nike">Nike</span><div class="shoe-name">Modèle N°11</div><button class="shoe-cta" onclick="addShoeToCart('Nike – Modèle N°11')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/nike-12.webp" alt="Nike 12" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge nike">Nike</span><div class="shoe-name">Modèle N°12</div><button class="shoe-cta" onclick="addShoeToCart('Nike – Modèle N°12')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/nike-13.webp" alt="Nike 13" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge nike">Nike</span><div class="shoe-name">Modèle N°13</div><button class="shoe-cta" onclick="addShoeToCart('Nike – Modèle N°13')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/nike-14.webp" alt="Nike 14" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge nike">Nike</span><div class="shoe-name">Modèle N°14</div><button class="shoe-cta" onclick="addShoeToCart('Nike – Modèle N°14')">🛒 Commander</button></div></div>
+    </div>
+
+    <!-- ── TRACK PUMA ── -->
+    <div class="shoe-track animate-puma" data-brand="puma" id="track-puma">
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/puma-1.webp" alt="Puma 1" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge puma">Puma</span><div class="shoe-name">Modèle N°1</div><button class="shoe-cta" onclick="addShoeToCart('Puma – Modèle N°1')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/puma-2.webp" alt="Puma 2" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge puma">Puma</span><div class="shoe-name">Modèle N°2</div><button class="shoe-cta" onclick="addShoeToCart('Puma – Modèle N°2')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/puma-3.webp" alt="Puma 3" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge puma">Puma</span><div class="shoe-name">Modèle N°3</div><button class="shoe-cta" onclick="addShoeToCart('Puma – Modèle N°3')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/puma-4.webp" alt="Puma 4" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge puma">Puma</span><div class="shoe-name">Modèle N°4</div><button class="shoe-cta" onclick="addShoeToCart('Puma – Modèle N°4')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/puma-5.webp" alt="Puma 5" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge puma">Puma</span><div class="shoe-name">Modèle N°5</div><button class="shoe-cta" onclick="addShoeToCart('Puma – Modèle N°5')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/puma-6.webp" alt="Puma 6" onerror="this.parentElement.innerHTML='<span style=font-size:3rem;opacity:.4>👟</span>'" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge puma">Puma</span><div class="shoe-name">Modèle N°6</div><button class="shoe-cta" onclick="addShoeToCart('Puma – Modèle N°6')">🛒 Commander</button></div></div>
+      <!-- Duplicata seamless ×4 pour Puma (6 items, besoin d'allonger la boucle) -->
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/puma-1.webp" alt="Puma 1" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge puma">Puma</span><div class="shoe-name">Modèle N°1</div><button class="shoe-cta" onclick="addShoeToCart('Puma – Modèle N°1')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/puma-2.webp" alt="Puma 2" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge puma">Puma</span><div class="shoe-name">Modèle N°2</div><button class="shoe-cta" onclick="addShoeToCart('Puma – Modèle N°2')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/puma-3.webp" alt="Puma 3" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge puma">Puma</span><div class="shoe-name">Modèle N°3</div><button class="shoe-cta" onclick="addShoeToCart('Puma – Modèle N°3')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/puma-4.webp" alt="Puma 4" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge puma">Puma</span><div class="shoe-name">Modèle N°4</div><button class="shoe-cta" onclick="addShoeToCart('Puma – Modèle N°4')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/puma-5.webp" alt="Puma 5" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge puma">Puma</span><div class="shoe-name">Modèle N°5</div><button class="shoe-cta" onclick="addShoeToCart('Puma – Modèle N°5')">🛒 Commander</button></div></div>
+      <div class="shoe-card"><div class="shoe-img"><img src="assets/puma-6.webp" alt="Puma 6" loading="lazy" decoding="async"></div><div class="shoe-card-body"><span class="shoe-brand-badge puma">Puma</span><div class="shoe-name">Modèle N°6</div><button class="shoe-cta" onclick="addShoeToCart('Puma – Modèle N°6')">🛒 Commander</button></div></div>
+    </div>
+  </div><!-- /shoe-scroll-wrap -->
+
+  <div style="text-align:center;margin-top:40px;">
+    <a href="https://wa.me/22892747464" target="_blank" rel="noopener" class="btn-primary" style="display:inline-flex;background:#ff4d00;border-color:#ff4d00;">
+      👟 Commander vos godasses sur WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- TÉMOIGNAGES -->
+<section class="testimonials">
+  <div class="section-header">
+    <span class="eyebrow" style="color:var(--green-neon)">Avis clients</span>
+    <h2 style="color:#cfd4da;">ILS NOUS <span>FONT CONFIANCE</span></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Service rapide, produits de qualité professionnelle. Nos joueurs sont ravis de leurs équipements."</blockquote>
+      <cite>— Club Olympique de Lomé</cite>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Notre académie recommande TS EQUIPEMENTS sans hésiter. Fiabilité et réactivité au rendez-vous."</blockquote>
+      <cite>— Académie Football Togo</cite>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Les maillots personnalisés sont impeccables. Livraison rapide, même en région. Merci TS !"</blockquote>
+      <cite>— Club Basketball Vogan</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ACTIVITÉS SOCIALES RÉCENTES ══ -->
+<section class="social-section" id="social">
+  <div class="section-header">
+    <span class="eyebrow">Sur le terrain</span>
+    <h2>ACTIVITÉS SOCIALES <span>RÉCENTES</span></h2>
+    <p>Nos équipes en action — clubs, académies et partenaires à travers le Togo.</p>
+  </div>
+  <div class="social-scroll-wrap">
+    <div class="social-track">
+      <div class="social-card"><img src="assets/social-1.webp" alt="Social 1" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-2.webp" alt="Social 2" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-3.webp" alt="Social 3" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-4.webp" alt="Social 4" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-5.webp" alt="Social 5" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-6.webp" alt="Social 6" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-7.webp" alt="Social 7" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-8.webp" alt="Social 8" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-9.webp" alt="Social 9" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-10.webp" alt="Social 10" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-11.webp" alt="Social 11" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-12.webp" alt="Social 12" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-13.webp" alt="Social 13" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-14.webp" alt="Social 14" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-15.webp" alt="Social 15" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-16.webp" alt="Social 16" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-17.webp" alt="Social 17" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-18.webp" alt="Social 18" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-19.webp" alt="Social 19" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-20.webp" alt="Social 20" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-21.webp" alt="Social 21" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-22.webp" alt="Social 22" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-23.webp" alt="Social 23" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-24.webp" alt="Social 24" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-25.webp" alt="Social 25" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-26.webp" alt="Social 26" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-27.webp" alt="Social 27" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-28.webp" alt="Social 28" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-29.webp" alt="Social 29" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-30.webp" alt="Social 30" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-31.webp" alt="Social 31" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-32.webp" alt="Social 32" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-33.webp" alt="Social 33" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-34.webp" alt="Social 34" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-35.webp" alt="Social 35" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-36.webp" alt="Social 36" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <!-- Duplicata pour boucle infinie seamless -->
+      <div class="social-card"><img src="assets/social-1.webp" alt="Social 1" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-2.webp" alt="Social 2" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-3.webp" alt="Social 3" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-4.webp" alt="Social 4" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-5.webp" alt="Social 5" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-6.webp" alt="Social 6" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-7.webp" alt="Social 7" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-8.webp" alt="Social 8" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-9.webp" alt="Social 9" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-10.webp" alt="Social 10" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-11.webp" alt="Social 11" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-12.webp" alt="Social 12" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-13.webp" alt="Social 13" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-14.webp" alt="Social 14" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-15.webp" alt="Social 15" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-16.webp" alt="Social 16" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-17.webp" alt="Social 17" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-18.webp" alt="Social 18" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-19.webp" alt="Social 19" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-20.webp" alt="Social 20" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-21.webp" alt="Social 21" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-22.webp" alt="Social 22" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-23.webp" alt="Social 23" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-24.webp" alt="Social 24" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-25.webp" alt="Social 25" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-26.webp" alt="Social 26" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-27.webp" alt="Social 27" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-28.webp" alt="Social 28" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-29.webp" alt="Social 29" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-30.webp" alt="Social 30" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-31.webp" alt="Social 31" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-32.webp" alt="Social 32" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-33.webp" alt="Social 33" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-34.webp" alt="Social 34" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-35.webp" alt="Social 35" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+      <div class="social-card"><img src="assets/social-36.webp" alt="Social 36" onerror="this.parentElement.innerHTML='<div class=social-placeholder>📸</div>'" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GALERIE MAILLOTS TS ══ -->
+<!-- TS FESTIVAL 2026 (vie sociale récente) -->
+<section class="festival-section" id="festival-2026">
+  <div class="fx-inner">
+    <div class="fx-header">
+      <span class="fx-eyebrow">Vie sociale · Nouvelle édition</span>
+      <h2>TS FESTIVAL <span>2026</span></h2>
+      <p>La nouvelle édition du TS Festival, organisée par TS Équipements : marche sportive, tournoi de football, remise des trophées et interviews. Retour en images.</p>
+    </div>
+
+    <figure class="fx-hero fx-item" data-full="assets/festival-2026/champions-banniere.webp" data-caption="Les champions de l’édition 2026 devant la bannière TS Équipements" tabindex="0" role="button" aria-label="Agrandir : Les champions de l’édition 2026 devant la bannière TS Équipements">
+      <img src="assets/festival-2026/champions-banniere.webp" alt="L’équipe championne en maillots jaunes soulève le trophée devant la bannière TS Équipements" loading="lazy" decoding="async">
+      <div class="fx-hero-overlay">
+        <span class="fx-hero-badge">🏆 Les champions 2026</span>
+        <p>Trophée, médailles et grande joie pour l’équipe victorieuse.</p>
+      </div>
+    </figure>
+
+    <ul class="fx-chips" aria-label="Au programme">
+      <li><span aria-hidden="true">🏃</span>Marche sportive</li>
+      <li><span aria-hidden="true">⚽</span>Tournoi de football</li>
+      <li><span aria-hidden="true">🏅</span>Trophées &amp; médailles</li>
+      <li><span aria-hidden="true">🎤</span>Interviews</li>
+    </ul>
+
+    <div class="fx-chapter">
+      <div class="fx-chapter-head"><span class="fx-num">01</span><div><h3>La marche sportive</h3><p>« Le sport pour tous, la santé pour tous » : petits et grands ont ouvert la journée en courant ensemble.</p></div></div>
+      <div class="fx-grid fx-grid-2">
+        <figure class="fx-item fx-tall" data-full="assets/festival-2026/marche-1.webp" data-caption="La marche sportive à travers le quartier" tabindex="0" role="button" aria-label="Agrandir : La marche sportive à travers le quartier"><img src="assets/festival-2026/marche-1-mini.webp" alt="Participants en t-shirts blancs et bleus courant sur la route" loading="lazy" decoding="async"><figcaption>La marche sportive à travers le quartier</figcaption></figure>
+        <figure class="fx-item fx-tall" data-full="assets/festival-2026/marche-2.webp" data-caption="Enfants, jeunes et adultes réunis" tabindex="0" role="button" aria-label="Agrandir : Enfants, jeunes et adultes réunis"><img src="assets/festival-2026/marche-2-mini.webp" alt="Groupe de coureurs de tous âges pendant la marche sportive" loading="lazy" decoding="async"><figcaption>Enfants, jeunes et adultes réunis</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="fx-chapter">
+      <div class="fx-chapter-head"><span class="fx-num">02</span><div><h3>La tribune officielle</h3><p>Invités, partenaires et public sous la tente, face aux trophées et aux ballons de la compétition.</p></div></div>
+      <div class="fx-grid fx-mosaic">
+        <figure class="fx-item fx-wide" data-full="assets/festival-2026/tribune-1.webp" data-caption="Les trophées et ballons de la compétition devant la tribune" tabindex="0" role="button" aria-label="Agrandir : Les trophées et ballons de la compétition devant la tribune"><img src="assets/festival-2026/tribune-1-mini.webp" alt="Tribune sous une tente avec trophées et ballons sur la table officielle" loading="lazy" decoding="async"><figcaption>Les trophées et ballons de la compétition devant la tribune</figcaption></figure>
+        <figure class="fx-item " data-full="assets/festival-2026/tribune-3.webp" data-caption="À la table officielle" tabindex="0" role="button" aria-label="Agrandir : À la table officielle"><img src="assets/festival-2026/tribune-3-mini.webp" alt="Invités assis à la table officielle à côté des trophées" loading="lazy" decoding="async"><figcaption>À la table officielle</figcaption></figure>
+        <figure class="fx-item " data-full="assets/festival-2026/tribune-2.webp" data-caption="Les invités en tenue de l’événement" tabindex="0" role="button" aria-label="Agrandir : Les invités en tenue de l’événement"><img src="assets/festival-2026/tribune-2-mini.webp" alt="Invités en polos blancs assis dans la tribune" loading="lazy" decoding="async"><figcaption>Les invités en tenue de l’événement</figcaption></figure>
+        <figure class="fx-item " data-full="assets/festival-2026/tribune-4.webp" data-caption="Au premier rang" tabindex="0" role="button" aria-label="Agrandir : Au premier rang"><img src="assets/festival-2026/tribune-4-mini.webp" alt="Deux invités assis au premier rang de la tribune" loading="lazy" decoding="async"><figcaption>Au premier rang</figcaption></figure>
+        <figure class="fx-item " data-full="assets/festival-2026/tribune-5.webp" data-caption="Le public venu en nombre" tabindex="0" role="button" aria-label="Agrandir : Le public venu en nombre"><img src="assets/festival-2026/tribune-5-mini.webp" alt="Spectateurs assis dans la tribune" loading="lazy" decoding="async"><figcaption>Le public venu en nombre</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="fx-chapter">
+      <div class="fx-chapter-head"><span class="fx-num">03</span><div><h3>Les équipes engagées</h3><p>Des équipes aux couleurs bien affirmées, prêtes à en découdre sur le terrain de Dagué.</p></div></div>
+      <div class="fx-grid fx-teams">
+        <figure class="fx-item fx-team" data-full="assets/festival-2026/equipe-vert-blanc.webp" data-caption="Équipe vert et blanc" tabindex="0" role="button" aria-label="Agrandir : Équipe vert et blanc"><img src="assets/festival-2026/equipe-vert-blanc-mini.webp" alt="Joueurs en maillots vert et blanc posant sur le terrain" loading="lazy" decoding="async"><figcaption>Équipe vert et blanc</figcaption></figure>
+        <figure class="fx-item fx-team" data-full="assets/festival-2026/equipe-jaune-rouge.webp" data-caption="Équipe jaune et rouge" tabindex="0" role="button" aria-label="Agrandir : Équipe jaune et rouge"><img src="assets/festival-2026/equipe-jaune-rouge-mini.webp" alt="Joueurs en maillots jaunes et shorts rouges posant sur le terrain" loading="lazy" decoding="async"><figcaption>Équipe jaune et rouge</figcaption></figure>
+        <figure class="fx-item fx-team" data-full="assets/festival-2026/equipe-jaune-noir.webp" data-caption="Équipe jaune et noir" tabindex="0" role="button" aria-label="Agrandir : Équipe jaune et noir"><img src="assets/festival-2026/equipe-jaune-noir-mini.webp" alt="Joueurs en maillots jaunes et shorts noirs posant sur le terrain" loading="lazy" decoding="async"><figcaption>Équipe jaune et noir</figcaption></figure>
+        <figure class="fx-item fx-team" data-full="assets/festival-2026/equipe-jaune-vert.webp" data-caption="Équipe jaune rayé vert" tabindex="0" role="button" aria-label="Agrandir : Équipe jaune rayé vert"><img src="assets/festival-2026/equipe-jaune-vert-mini.webp" alt="Joueurs en maillots jaunes à rayures vertes posant sur le terrain" loading="lazy" decoding="async"><figcaption>Équipe jaune rayé vert</figcaption></figure>
+        <figure class="fx-item fx-team" data-full="assets/festival-2026/equipe-orange.webp" data-caption="Équipe orange" tabindex="0" role="button" aria-label="Agrandir : Équipe orange"><img src="assets/festival-2026/equipe-orange-mini.webp" alt="Joueurs en maillots orange posant sur le terrain" loading="lazy" decoding="async"><figcaption>Équipe orange</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="fx-chapter">
+      <div class="fx-chapter-head"><span class="fx-num">04</span><div><h3>Podium &amp; interviews</h3><p>Remise du trophée, médailles autour du cou, puis micro tendu aux organisateurs et aux joueurs.</p></div></div>
+      <div class="fx-grid fx-podium">
+        <figure class="fx-item fx-wide" data-full="assets/festival-2026/podium-joie.webp" data-caption="La joie des vainqueurs sur le podium" tabindex="0" role="button" aria-label="Agrandir : La joie des vainqueurs sur le podium"><img src="assets/festival-2026/podium-joie-mini.webp" alt="Joueurs médaillés célébrant avec le trophée sur le podium" loading="lazy" decoding="async"><figcaption>La joie des vainqueurs sur le podium</figcaption></figure>
+        <figure class="fx-item fx-tall" data-full="assets/festival-2026/interview-officiels.webp" data-caption="Interview des organisateurs" tabindex="0" role="button" aria-label="Agrandir : Interview des organisateurs"><img src="assets/festival-2026/interview-officiels-mini.webp" alt="Deux organisateurs interviewés au bord du terrain" loading="lazy" decoding="async"><figcaption>Interview des organisateurs</figcaption></figure>
+        <figure class="fx-item fx-tall" data-full="assets/festival-2026/interview-joueur.webp" data-caption="Un joueur médaillé au micro" tabindex="0" role="button" aria-label="Agrandir : Un joueur médaillé au micro"><img src="assets/festival-2026/interview-joueur-mini.webp" alt="Joueur médaillé répondant à une interview" loading="lazy" decoding="async"><figcaption>Un joueur médaillé au micro</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="fx-cta">
+      <div>
+        <h3>Vous organisez un tournoi ?</h3>
+        <p>Maillots aux couleurs de vos équipes, ballons, trophées et médailles : TS Équipements vous accompagne.</p>
+      </div>
+      <a class="fx-cta-btn" href="https://wa.me/22892747464?text=Bonjour%20TS%20EQUIPEMENTS%20!%20J'organise%20un%20tournoi%20et%20je%20souhaite%20un%20devis%20pour%20%C3%A9quiper%20les%20%C3%A9quipes." target="_blank" rel="noopener">💬 Demander un devis</a>
+    </div>
+  </div>
+</section>
+
+<section class="ts-gallery-section" id="galerie-ts">
+  <div class="section-header">
+    <span class="eyebrow">Collection exclusive</span>
+    <h2>GALERIE MAILLOTS <span>TS</span></h2>
+    <p>Découvrez nos maillots TS Équipements — design unique, qualité premium, made for champions.</p>
+  </div>
+  <div class="ts-gallery-grid">
+    <div class="ts-jersey-card" data-model="1">
+      <img src="assets/ts-m-1.webp" alt="Maillot TS 1" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°1</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-1">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-1" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(1)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="2">
+      <img src="assets/ts-m-2.webp" alt="Maillot TS 2" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°2</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-2">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-2" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(2)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="3">
+      <img src="assets/ts-m-3.webp" alt="Maillot TS 3" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°3</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-3">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-3" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(3)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="4">
+      <img src="assets/ts-m-4.webp" alt="Maillot TS 4" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°4</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-4">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-4" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(4)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="5">
+      <img src="assets/ts-m-5.webp" alt="Maillot TS 5" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°5</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-5">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-5" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(5)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="6">
+      <img src="assets/ts-m-6.webp" alt="Maillot TS 6" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°6</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-6">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-6" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(6)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="7">
+      <img src="assets/ts-m-7.webp" alt="Maillot TS 7" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°7</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-7">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-7" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(7)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="8">
+      <img src="assets/ts-m-8.webp" alt="Maillot TS 8" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°8</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-8">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-8" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(8)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="9">
+      <img src="assets/ts-m-9.webp" alt="Maillot TS 9" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°9</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-9">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-9" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(9)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="10">
+      <img src="assets/ts-m-10.webp" alt="Maillot TS 10" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°10</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-10">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-10" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(10)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="11">
+      <img src="assets/ts-m-11.webp" alt="Maillot TS 11" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°11</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-11">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-11" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(11)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="12">
+      <img src="assets/ts-m-12.webp" alt="Maillot TS 12" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°12</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-12">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-12" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(12)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="13">
+      <img src="assets/ts-m-13.webp" alt="Maillot TS 13" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°13</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-13">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-13" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(13)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="14">
+      <img src="assets/ts-m-14.webp" alt="Maillot TS 14" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°14</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-14">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-14" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(14)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="15">
+      <img src="assets/ts-m-15.webp" alt="Maillot TS 15" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°15</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-15">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-15" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(15)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="16">
+      <img src="assets/ts-m-16.webp" alt="Maillot TS 16" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°16</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-16">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-16" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(16)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="17">
+      <img src="assets/ts-m-17.webp" alt="Maillot TS 17" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°17</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-17">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-17" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(17)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="18">
+      <img src="assets/ts-m-18.webp" alt="Maillot TS 18" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°18</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-18">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-18" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(18)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="19">
+      <img src="assets/ts-m-19.webp" alt="Maillot TS 19" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°19</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-19">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-19" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(19)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="20">
+      <img src="assets/ts-m-20.webp" alt="Maillot TS 20" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°20</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-20">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-20" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(20)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="21">
+      <img src="assets/ts-m-21.webp" alt="Maillot TS 21" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°21</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-21">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-21" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(21)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="22">
+      <img src="assets/ts-m-22.webp" alt="Maillot TS 22" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°22</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-22">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-22" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(22)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="23">
+      <img src="assets/ts-m-23.webp" alt="Maillot TS 23" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°23</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-23">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-23" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(23)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="24">
+      <img src="assets/ts-m-24.webp" alt="Maillot TS 24" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°24</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-24">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-24" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(24)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="25">
+      <img src="assets/ts-m-25.webp" alt="Maillot TS 25" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°25</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-25">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-25" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(25)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="26">
+      <img src="assets/ts-m-26.webp" alt="Maillot TS 26" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°26</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-26">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-26" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(26)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="27">
+      <img src="assets/ts-m-27.webp" alt="Maillot TS 27" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°27</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-27">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-27" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(27)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="28">
+      <img src="assets/ts-m-28.webp" alt="Maillot TS 28" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°28</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-28">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-28" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(28)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="29">
+      <img src="assets/ts-m-29.webp" alt="Maillot TS 29" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°29</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-29">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-29" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(29)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="30">
+      <img src="assets/ts-m-30.webp" alt="Maillot TS 30" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°30</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-30">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-30" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(30)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="31">
+      <img src="assets/ts-m-31.webp" alt="Maillot TS 31" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°31</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-31">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-31" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(31)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+    <div class="ts-jersey-card" data-model="32">
+      <img src="assets/ts-m-32.webp" alt="Maillot TS 32" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" loading="lazy" decoding="async">
+      <div class="ts-card-body">
+        <div class="ts-card-label">Maillot TS – N°32</div>
+        <div class="ts-card-controls">
+          <select class="ts-size-sel" id="ts-size-32">
+            <option value="">— Taille —</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+          <option value="3XL">3XL</option>
+          </select>
+          <input class="ts-qty" type="number" id="ts-qty-32" min="1" max="99" value="1">
+        </div>
+        <button class="ts-add-btn" onclick="addTsToCart(32)">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:40px;">
+    <button class="btn-primary" style="display:inline-flex;" onclick="openCartModal()">📋 Voir le panier &amp; Envoyer commande</button>
+  </div>
+</section>
+
+<!-- BOUTIQUES + CARTES -->
+<section class="contact-section" id="contact">
+  <div class="section-header">
+    <span class="eyebrow">Où nous trouver</span>
+    <h2>NOS <span>BOUTIQUES</span></h2>
+    <p>Deux points de vente au Togo pour vous servir au plus proche.</p>
+  </div>
+  <div class="stores-grid">
+    <div class="store-card">
+      <div id="map-lome" class="store-map"></div>
+      <div class="store-info">
+        <h3>📍 Lomé – Dagué <span class="store-badge">SIÈGE</span></h3>
+        <p>📞 <strong>WhatsApp / Appel :</strong> +228 92 74 74 64</p>
+        <p>📞 <strong>Appel :</strong> +228 98 69 68 61</p>
+        <!-- FIX : email en clair, sans obfuscation Cloudflare -->
+        <p>✉️ <strong>Email :</strong> <a href="mailto:contact@tsequipements.com">contact@tsequipements.com</a></p>
+        <p style="margin-top:10px;">
+          <a href="https://wa.me/22892747464" target="_blank" rel="noopener" class="btn-whatsapp" style="font-size:.85rem;padding:10px 18px;">💬 Contacter Lomé</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=6.20425,1.41072" target="_blank" rel="noopener" class="btn-maps">📍 Itinéraire</a>
+        </p>
+      </div>
+    </div>
+    <div class="store-card">
+      <div id="map-vogan" class="store-map"></div>
+      <div class="store-info">
+        <h3>📍 Vogan <span class="store-badge">BOUTIQUE</span></h3>
+        <p>📞 <strong>WhatsApp / Appel :</strong> +228 90 48 48 81</p>
+        <p>📞 <strong>Appel :</strong> +228 97 89 25 89</p>
+        <p>✉️ <strong>Email :</strong> <a href="mailto:contact@tsequipements.com">contact@tsequipements.com</a></p>
+        <p style="margin-top:10px;">
+          <a href="https://wa.me/22890484881" target="_blank" rel="noopener" class="btn-whatsapp" style="font-size:.85rem;padding:10px 18px;">💬 Contacter Vogan</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=6.338885,1.526184" target="_blank" rel="noopener" class="btn-maps">📍 Itinéraire</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- L'HISTOIRE TS -->
+<section class="histoire-section" id="histoire">
+  <div class="histoire-inner">
+    <figure class="histoire-photo">
+      <img src="assets/devanture-dague.webp" width="1078" height="685" loading="lazy" decoding="async"
+           alt="Devanture de la boutique TS Équipements à Dagué : vitrine de chaussures, ballons et maillots">
+      <figcaption>📍 La boutique TS Équipements à Dagué, Lomé</figcaption>
+    </figure>
+    <div class="histoire-text">
+      <span class="eyebrow">L'histoire TS</span>
+      <h2>FONDÉ PAR <span>TIDJANI SODEKE</span></h2>
+      <p>Gardien de but togolais passé par des clubs en France, Tidjani Sodeke a créé TS Équipements à Dagué pour équiper les clubs, les académies et les joueurs du Togo.</p>
+      <div class="histoire-presse">
+        <span class="histoire-presse-label">📰 Dans la presse · Citation du <em>Forum de la Semaine</em></span>
+        <blockquote class="histoire-quote">
+          <p>« l'ancien portier international togolais »</p>
+        </blockquote>
+        <p class="histoire-resume">D'après le <em>Forum de la Semaine</em>, TS Équipements compte parmi les magasins d'articles sportifs les plus réputés de la place. En juin 2023, Tidjani Sodeke, alors encore gardien au club de Lons en France, y organisait le « TS Festival », un gala de football sur le terrain de Dagué, en banlieue est de Lomé, pour permettre aux joueurs vétérans de montrer leur talent.</p>
+        <p class="histoire-source"><em>Forum de la Semaine</em>, juin 2023 · Article : « TS Équipements de l'ancien international togolais Sodeke Tidjani organise un gigantesque gala de football aujourd'hui à Dagué »<br>
+          <a href="https://forumdelasemaine.tg/ts-equipements-de-lancien-international-togolais-sodeke-tidjani-organise-un-gigantesque-gala-de-football-aujourdhui-a-dague/" target="_blank" rel="noopener">Lire l'article complet sur forumdelasemaine.tg ↗</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULAIRE CONTACT -->
+<section class="contact-form-wrap">
+  <div class="contact-inner">
+    <div class="section-header">
+      <span class="eyebrow" style="color:var(--green-neon)">Devis &amp; Commandes</span>
+      <h2 style="color:#cfd4da;">ENVOYEZ-NOUS <span>UN MESSAGE</span></h2>
+    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="fname">Prénom / Club</label>
+        <input type="text" id="fname" placeholder="Ex: Club AS Dragon" autocomplete="name">
+      </div>
+      <div class="form-group">
+        <label for="fphone">Téléphone / WhatsApp</label>
+        <input type="tel" id="fphone" placeholder="+228 XX XX XX XX" autocomplete="tel">
+      </div>
+      <div class="form-group full">
+        <label for="fsubject">Sujet</label>
+        <select id="fsubject">
+          <option value="">— Choisir —</option>
+          <option>Commande Football</option>
+          <option>Commande Basketball</option>
+          <option>Devis équipement club</option>
+          <option>Livraison hors Lomé</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label for="fmessage">Votre message</label>
+        <textarea id="fmessage" placeholder="Décrivez votre besoin (quantité, tailles, délai...)"></textarea>
+      </div>
+      <div class="form-group full">
+        <button class="btn-primary" onclick="sendContact()" style="width:100%;justify-content:center;font-size:1.1rem;padding:16px;">
+          📨 Envoyer le message
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <!-- Badge cohérent avec le header -->
+      <div class="footer-logo-text">
+        <span class="fl-ts">TS</span><span class="fl-equip">ÉQUIPEMENTS</span>
+      </div>
+      <p>Leader en équipements Football &amp; Basketball au Togo. Matériel certifié, livraison rapide, service club.</p>
+      <p style="margin-top:16px;color:rgba(255,255,255,.2);font-size:.8rem;">© 2026 TS EQUIPEMENTS – Tous droits réservés</p>
+    </div>
+    <div>
+      <h4>Navigation</h4>
+      <a href="pages/football.html">Catalogue Football</a>
+      <a href="pages/basketball.html">Catalogue Basketball</a>
+      <a href="#products">Produits Phares</a>
+      <a href="#bestsellers">Top Ventes</a>
+      <a href="#social">Activités Sociales</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div>
+      <h4>Lomé – Dagué</h4>
+      <p>📞 +228 92 74 74 64</p>
+      <p>📞 +228 98 69 68 61</p>
+    </div>
+    <div>
+      <h4>Vogan</h4>
+      <p>📞 +228 90 48 48 81</p>
+      <p>📞 +228 97 89 25 89</p>
+      <!-- FIX : email en clair -->
+      <p style="margin-top:10px;"><a href="mailto:contact@tsequipements.com">✉️ contact@tsequipements.com</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>TS EQUIPEMENTS – Togo / Afrique</span>
+    <span><a href="#">Mentions légales</a> · <a href="#">Confidentialité</a></span>
+  </div>
+</footer>
+
+<!-- ════════════ SCRIPTS ════════════ -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/panier.js"></script>
+<script src="js/catalogue.js"></script>
+<script src="js/catalogue-rendu.js"></script>
+<script src="js/festival.js"></script>
+<script src="js/bandes.js"></script>
+<script>
+/* ────────────────────────────────
+   PANIER : géré par js/panier.js (commun aux 3 pages)
+   ──────────────────────────────── */
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function () { t.classList.remove('show'); }, 3200);
+}
+
+function addTsToCart(modelNum) {
+  var sizeEl = document.getElementById('ts-size-' + modelNum);
+  var qtyEl  = document.getElementById('ts-qty-'  + modelNum);
+  if (!sizeEl || !qtyEl) { showToast('Erreur : carte introuvable'); return; }
+  var size = sizeEl.value;
+  if (!size) {
+    showToast("⚠️ Choisissez une taille avant d'ajouter !");
+    sizeEl.style.borderColor = '#ff4444';
+    setTimeout(function(){ sizeEl.style.borderColor = ''; }, 1800);
+    return;
+  }
+  TSCart.add({ name: 'Maillot TS – Modèle N°' + modelNum, size: 'Taille : ' + size, qty: qtyEl.value });
+}
+
+/* ────────────────────────────────
+   BURGER MENU
+   ──────────────────────────────── */
+var burger = document.getElementById('burger');
+var navEl   = document.getElementById('nav-links');
+burger.addEventListener('click', function () { navEl.classList.toggle('show'); });
+burger.addEventListener('keydown', function (e) { if (e.key === 'Enter') navEl.classList.toggle('show'); });
+
+if (window.L) { /* cartes : seulement si la bibliothèque Leaflet a chargé */
+/* ────────────────────────────────
+   CARTE LOMÉ
+   ──────────────────────────────── */
+var mapL = L.map('map-lome').setView([6.20425, 1.41072], 16);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(mapL);
+L.marker([6.20425, 1.41072], {
+  icon: L.divIcon({
+    html: '<div style="background:#1d4ed8;border:1px solid #f3d27a;color:#fff;padding:5px 10px;border-radius:4px;font-weight:700;font-size:.72rem;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.3)">📍 TS EQUIP – LOMÉ</div>',
+    className: '',
+    iconAnchor: [60, 28]
+  })
+}).addTo(mapL).bindPopup('<b>TS EQUIPEMENTS – Lomé</b><br>Dagué, Lomé – Togo<br>📞 +228 92 74 74 64').openPopup();
+
+/* ────────────────────────────────
+   CARTE VOGAN
+   ──────────────────────────────── */
+var mapV = L.map('map-vogan').setView([6.338885, 1.526184], 16);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(mapV);
+L.marker([6.338885, 1.526184], {
+  icon: L.divIcon({
+    html: '<div style="background:#0b2a6f;border:1px solid #f3d27a;color:#fff;padding:5px 10px;border-radius:4px;font-weight:700;font-size:.72rem;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.3)">📍 TS EQUIPEMENTS – VOGAN</div>',
+    className: '',
+    iconAnchor: [62, 28]
+  })
+}).addTo(mapV).bindPopup('<b>TS EQUIPEMENTS – Vogan</b><br>Vogan, Région Maritime – Togo<br>📞 +228 90 48 48 81').openPopup();
+
+} /* fin des cartes */
+/* ────────────────────────────────
+   FORMULAIRE → WhatsApp (avec le panier)
+   ──────────────────────────────── */
+function formExtra() {
+  var v = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+  var t = '';
+  if (v('fname'))    t += 'Nom / Club : ' + v('fname') + '\n';
+  if (v('fphone'))   t += 'Téléphone : ' + v('fphone') + '\n';
+  if (v('fsubject')) t += 'Sujet : ' + v('fsubject') + '\n';
+  if (v('fmessage')) t += 'Message : ' + v('fmessage') + '\n';
+  return t.trim();
+}
+function sendContact() {
+  var name = document.getElementById('fname').value.trim();
+  var phone = document.getElementById('fphone').value.trim();
+  var subject = document.getElementById('fsubject').value.trim();
+  if (!name)    { showToast('⚠️ Veuillez renseigner votre nom ou club !'); return; }
+  if (!phone)   { showToast('⚠️ Veuillez renseigner votre téléphone !'); return; }
+  if (!subject) { showToast('⚠️ Veuillez choisir un sujet !'); return; }
+  TSCart.send(formExtra());
+}
+
+/* ── MODAL PANIER (anciens noms conservés pour les boutons existants) ── */
+function openCartModal()  { TSCart.open(); }
+function closeCartModal() { TSCart.close(); }
+function clearCart()      { TSCart.clear(); }
+function sendCartWhatsApp() { TSCart.send(formExtra()); }
+
+/* ── GODASSES – Filtre par marque ── */
+function switchBrand(brand, btn) {
+  // Update tab buttons
+  document.querySelectorAll('.brand-tab').forEach(function(t){ t.classList.remove('active'); });
+  btn.classList.add('active');
+
+  // Show/hide tracks
+  document.querySelectorAll('.shoe-track[data-brand]').forEach(function(tr){
+    tr.classList.remove('active-track');
+  });
+  var target = document.getElementById('track-' + brand);
+  if (target) target.classList.add('active-track');
+}
+
+/* Ajouter une chaussure au panier */
+function addShoeToCart(name) {
+  TSCart.add({ name: name, qty: 1 });
+}
+
+</script>
+</body>
+</html>

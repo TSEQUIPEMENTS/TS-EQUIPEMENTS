@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>TS EQUIPEMENTS – Catalogue Football</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Catalogue Football TS EQUIPEMENTS – Ballons FIFA, chaussures, maillots TS personnalisés et équipements professionnels pour clubs et académies en Afrique.">
+<meta property="og:title" content="TS EQUIPEMENTS – Catalogue Football">
+<meta property="og:description" content="Équipements Football certifiés FIFA. Lomé & Vogan, Togo.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TS EQUIPEMENTS">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://www.ts-equipements.com/pages/football.html">
+<meta property="og:image" content="https://www.ts-equipements.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c7a38">
+<link rel="canonical" href="https://www.ts-equipements.com/pages/football.html">
+<link rel="icon" href="../assets/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../css/football.css">
+<link rel="stylesheet" href="../css/mobile.css">
+</head>
+<body>
+
+<div class="toast" id="toast">✔ Produit ajouté au panier !</div>
+
+<!-- ════ HEADER ════ -->
+<header>
+  <div class="logo-box">
+    <img src="../assets/logo-ts-3d.webp" alt="Logo TS EQUIPEMENTS">
+    <!-- Marque : plaque [TS noir dans carré rouge][ÉQUIPEMENTS chrome 3D] + devise -->
+    <div class="ts-marque" role="img" aria-label="TS Équipements">
+      <div class="ts-plaque" aria-hidden="true"><span class="ts-box"><span class="ts-ts" data-t="TS">TS</span></span><span class="ts-eq" data-t="ÉQUIPEMENTS">ÉQUIPEMENTS</span></div>
+    </div>
+  </div>
+  <div class="burger" id="burger" role="button" tabindex="0" aria-label="Menu">
+    <div></div><div></div><div></div>
+  </div>
+  <nav>
+    <div class="nav-links" id="nav-links">
+      <a href="../index.html">🏠 Accueil</a>
+      <a href="football.html" class="active">⚽ Football</a>
+      <a href="basketball.html">🏀 Basketball</a>
+      <a href="#galerie-maillots-ts">👕 Maillots TS</a>
+      <a href="#contact-football">📩 Devis</a>
+    </div>
+    <button class="cart-btn" aria-label="Panier">🛒 Panier <span id="cart-count">0</span></button>
+  </nav>
+</header>
+
+<!-- ════ PAGE HERO ════ -->
+<section class="page-hero">
+  <div class="page-hero-bg" style="background-image:url('../assets/stade-football.webp');background-position:center 35%;"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <span class="hero-tag">⚽ Discipline — Football</span>
+    <h1>CATALOGUE<br><span class="accent">FOOTBALL</span></h1>
+    <p>Équipements professionnels certifiés FIFA pour clubs, académies et joueurs à travers l'Afrique.</p>
+    <div style="margin-top:28px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+      <a href="#catalogue" class="btn-primary">🏆 Voir les produits</a>
+      <a href="#galerie-maillots-ts" class="btn-whatsapp" style="background:#ffd400;color:#000;border-color:#ffd400;">👕 Maillots TS</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════ STATS ════ -->
+<div class="stats-strip">
+  <div class="stat-item"><h3>50+</h3><p>Modèles Football</p></div>
+  <div class="stat-item"><h3>FIFA</h3><p>Homologué</p></div>
+  <div class="stat-item"><h3>29</h3><p>Maillots TS exclusifs</p></div>
+  <div class="stat-item"><h3>500+</h3><p>Clubs équipés</p></div>
+</div>
+
+<!-- ════ CATALOGUE ════ -->
+<section class="section" id="catalogue" style="background:white;">
+  <div class="section-header">
+    <span class="eyebrow">Équipements Football</span>
+    <h2>NOS <span>PRODUITS</span></h2>
+    <p>Sélection pro pour terrain naturel, synthétique et en salle.</p>
+  </div>
+
+  <div class="filter-bar">
+    <select id="sort-sel" aria-label="Trier par">
+      <option value="default">Trier par popularité</option>
+      <option value="asc">Prix croissant</option>
+      <option value="desc">Prix décroissant</option>
+    </select>
+    <select id="cat-sel" aria-label="Catégorie">
+      <option value="all">Toutes catégories</option>
+      <option value="ballons">⚽ Ballons</option>
+      <option value="chaussures">👟 Chaussures</option>
+      <option value="maillots">👕 Maillots</option>
+      <option value="survetements">🏃 Survêtements</option>
+      <option value="protections">🛡️ Protections</option>
+      <option value="accessoires">🎽 Accessoires</option>
+      <option value="entrainement">🏋️ Entraînement</option>
+    </select>
+  </div>
+
+  <p class="cat-count">Affichage : <span id="prod-count"></span> produits</p>
+
+  <div class="product-grid" id="pgrid" data-catalogue="football" data-base="../">
+  </div><!-- /product-grid -->
+</section>
+
+<!-- ════════════════════════════════════════
+     GALERIE MAILLOTS TS
+════════════════════════════════════════ -->
+<section class="gallery-section" id="galerie-maillots-ts">
+  <div class="section-header">
+    <span class="eyebrow">Collection exclusive</span>
+    <h2>GALERIE <span>MAILLOTS TS</span></h2>
+    <p>29 modèles de maillots personnalisables — pour votre club ou académie de football.</p>
+  </div>
+
+  <div class="gallery-filters">
+    <button class="gf-btn active" data-filter="all">Tous (29)</button>
+    <button class="gf-btn" data-filter="1-10">Modèles 1–10</button>
+    <button class="gf-btn" data-filter="11-20">Modèles 11–20</button>
+    <button class="gf-btn" data-filter="21-29">Modèles 21–29</button>
+  </div>
+
+  <div class="gallery-grid" id="gallery-grid-f"></div>
+
+  <div class="gallery-count" id="gallery-count-f">
+    Affichage de <span id="gal-count-num-f">29</span> / 29 maillots
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="gal-lightbox" role="dialog" aria-modal="true" aria-label="Aperçu maillot">
+  <button id="gal-lb-close" aria-label="Fermer">✕</button>
+  <button class="gal-lb-nav" id="gal-lb-prev" aria-label="Précédent">‹</button>
+  <img id="gal-lb-img" src="" alt="" loading="lazy" decoding="async">
+  <div id="gal-lb-caption"></div>
+  <button class="gal-lb-nav" id="gal-lb-next" aria-label="Suivant">›</button>
+</div>
+
+<!-- ════ AVANTAGES ════ -->
+<div class="advantages-strip">
+  <div class="adv-item"><div class="adv-icon">🏅</div><h3>Certifié FIFA</h3><p>Matériel homologué</p></div>
+  <div class="adv-item"><div class="adv-icon">👕</div><h3>Maillots TS</h3><p>29 modèles exclusifs</p></div>
+  <div class="adv-item"><div class="adv-icon">📱</div><h3>Commande WhatsApp</h3><p>Réponse en 1h</p></div>
+  <div class="adv-item"><div class="adv-icon">🤝</div><h3>Support Clubs</h3><p>Accompagnement équipes</p></div>
+</div>
+
+<!-- ════════════════════════════════════════
+     FORMULAIRE WHATSAPP
+════════════════════════════════════════ -->
+<section class="contact-football" id="contact-football">
+  <div class="section-header" style="text-align:center;">
+    <span class="eyebrow" style="color:var(--green-neon);">Devis &amp; Commandes</span>
+    <h2 style="color:white;">ENVOYEZ-NOUS <span style="color:var(--green-neon);">UN MESSAGE</span></h2>
+    <p style="color:rgba(255,255,255,.5); max-width:520px; margin:10px auto 0;">Remplissez le formulaire — votre message est envoyé directement sur notre WhatsApp.</p>
+  </div>
+
+  <div class="form-grid-f">
+    <div class="form-group-f">
+      <label for="ff-name">Prénom / Club</label>
+      <input type="text" id="ff-name" placeholder="Ex : Club AS Dragon" autocomplete="name">
+    </div>
+    <div class="form-group-f">
+      <label for="ff-phone">Téléphone / WhatsApp</label>
+      <input type="tel" id="ff-phone" placeholder="+228 XX XX XX XX" autocomplete="tel">
+    </div>
+    <div class="form-group-f full">
+      <label for="ff-subject">Sujet</label>
+      <select id="ff-subject">
+        <option value="">— Choisir —</option>
+        <option>Commande Maillots TS</option>
+        <option>Commande Football</option>
+        <option>Devis équipement club</option>
+        <option>Livraison hors Lomé</option>
+        <option>Autre</option>
+      </select>
+    </div>
+
+    <!-- Résumé panier maillots TS (affiché si panier non vide) -->
+    <div class="cart-summary-f full" id="cart-summary-f">
+      <h5>🛒 Maillots TS dans votre panier</h5>
+      <ul id="cart-summary-list-f"></ul>
+    </div>
+
+    <div class="form-group-f full">
+      <label for="ff-message">Votre message</label>
+      <textarea id="ff-message" placeholder="Décrivez votre besoin (quantité, tailles, délai, personnalisation…)"></textarea>
+    </div>
+    <div class="form-group-f full">
+      <button class="btn-wa-send" onclick="sendContactF()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Envoyer sur WhatsApp
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CTA COMMANDE GROUPÉE ════ -->
+<section style="background:var(--green); padding:60px 5%; text-align:center;">
+  <h2 style="color:white; font-size:clamp(1.6rem,4vw,2.5rem); margin-bottom:12px;">COMMANDE GROUPÉE POUR VOTRE CLUB ?</h2>
+  <p style="color:rgba(255,255,255,.8); max-width:500px; margin:0 auto 28px;">Devis personnalisé, livraison rapide, équipement complet pour toute l'équipe — maillots TS inclus.</p>
+  <a href="https://wa.me/22892747464" target="_blank" rel="noopener" class="btn-whatsapp" style="font-size:1.1rem; padding:16px 40px; display:inline-flex;">💬 Contacter via WhatsApp</a>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo-text">
+        <span class="fl-ts">TS</span><span class="fl-equip">EQUIPEMENTS</span>
+      </div>
+      <p>Leader en équipements Football &amp; Basketball au Togo. Matériel certifié, livraison rapide, service club.</p>
+      <p style="margin-top:16px; color:rgba(255,255,255,.2); font-size:.8rem;">© 2026 TS EQUIPEMENTS – Tous droits réservés</p>
+    </div>
+    <div>
+      <h4>Navigation</h4>
+      <a href="../index.html">Accueil</a>
+      <a href="football.html">Catalogue Football</a>
+      <a href="basketball.html">Catalogue Basketball</a>
+      <a href="#galerie-maillots-ts">Maillots TS</a>
+      <a href="#contact-football">Devis &amp; Contact</a>
+    </div>
+    <div>
+      <h4>Lomé – Dagué</h4>
+      <p>📞 +228 92 74 74 64</p>
+      <p>📞 +228 98 69 68 61</p>
+    </div>
+    <div>
+      <h4>Vogan</h4>
+      <p>📞 +228 90 48 48 81</p>
+      <p>📞 +228 97 89 25 89</p>
+      <p style="margin-top:8px;"><a href="mailto:contact@tsequipements.com">✉️ contact@tsequipements.com</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>TS EQUIPEMENTS – Togo / Afrique</span>
+    <span><a href="#">Mentions légales</a> · <a href="#">Confidentialité</a></span>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════ -->
+<script src="../js/panier.js"></script>
+<script src="../js/catalogue.js"></script>
+<script src="../js/catalogue-rendu.js"></script>
+<script>
+/* ─── PANIER : géré par ../js/panier.js (commun aux 3 pages) ─── */
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(function () { t.classList.remove('show'); }, 2800);
+}
+
+
+// Maillots TS galerie
+function addGalToCartF(idx, size, qty) {
+  TSCart.add({ name: 'Maillot TS – Modèle N°' + idx, size: 'Taille : ' + size, qty: qty });
+}
+
+// Petit récapitulatif des maillots TS sous le formulaire
+function updateCartSummaryF() {
+  var galItems = TSCart.items().filter(function (it) { return it.name.indexOf('Maillot TS') === 0; });
+  var box  = document.getElementById('cart-summary-f');
+  var list = document.getElementById('cart-summary-list-f');
+  if (!box || !list) return;
+  if (galItems.length === 0) { box.classList.remove('visible'); return; }
+  box.classList.add('visible');
+  list.innerHTML = '';
+  galItems.forEach(function (it) {
+    var li = document.createElement('li');
+    li.textContent = it.name + ' — ' + it.size + ' × ' + it.qty;
+    list.appendChild(li);
+  });
+}
+window.TSCartChanged = updateCartSummaryF;
+updateCartSummaryF();
+
+/* ─── GALERIE MAILLOTS TS ─── */
+(function () {
+  var TOTAL   = 29;
+  var grid    = document.getElementById('gallery-grid-f');
+  var lb      = document.getElementById('gal-lightbox');
+  var lbImg   = document.getElementById('gal-lb-img');
+  var lbCap   = document.getElementById('gal-lb-caption');
+  var countEl = document.getElementById('gal-count-num-f');
+
+  // Génération des cartes
+  for (var i = 1; i <= TOTAL; i++) {
+    var card = document.createElement('div');
+    card.className   = 'gal-card';
+    card.dataset.index = i;
+    card.dataset.group = i <= 10 ? '1-10' : i <= 20 ? '11-20' : '21-29';
+
+    card.innerHTML =
+      '<span class="gal-number">#' + String(i).padStart(2,'0') + '</span>' +
+      '<div class="gal-img-wrap">' +
+        '<img src="../assets/ts-m-' + i + '.webp" alt="Maillot TS – Modèle ' + i + '" loading="lazy"' +
+             ' onerror="this.style.opacity=\'.35\';this.src=\'../assets/logo-ts-3d.webp\'">' +
+        '<div class="gal-card-overlay">' +
+          '<span class="gal-card-label">Maillot N°' + i + '</span>' +
+          '<button class="gal-zoom-btn" data-i="' + i + '" title="Agrandir">⤢</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="gal-actions">' +
+        '<div class="gal-size-row">' +
+          '<select class="gal-size" aria-label="Taille">' +
+            '<option value="">Taille…</option>' +
+            '<option>XS</option><option>S</option><option>M</option>' +
+            '<option>L</option><option>XL</option><option>XXL</option><option>3XL</option>' +
+          '</select>' +
+          '<input class="gal-qty" type="number" min="1" max="99" value="1" aria-label="Quantité">' +
+        '</div>' +
+        '<button class="gal-add-btn" data-i="' + i + '">🛒 Ajouter au panier</button>' +
+      '</div>';
+
+    grid.appendChild(card);
+  }
+
+  // Délégation clics
+  grid.addEventListener('click', function (e) {
+    var zBtn   = e.target.closest('.gal-zoom-btn');
+    var addBtn = e.target.closest('.gal-add-btn');
+    var imgW   = e.target.closest('.gal-img-wrap');
+
+    if (zBtn)   { e.stopPropagation(); openLightbox(+zBtn.dataset.i); return; }
+    if (addBtn) {
+      e.stopPropagation();
+      var c    = addBtn.closest('.gal-card');
+      var idx  = +addBtn.dataset.i;
+      var size = c.querySelector('.gal-size').value;
+      var qty  = Math.max(1, parseInt(c.querySelector('.gal-qty').value) || 1);
+      if (!size) { showToast('⚠️ Choisissez une taille !'); return; }
+      addGalToCartF(idx, size, qty);
+      return;
+    }
+    if (imgW) { openLightbox(+imgW.closest('.gal-card').dataset.index); }
+  });
+
+  // Scroll reveal
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e, idx) {
+      if (e.isIntersecting) {
+        setTimeout(function () { e.target.classList.add('visible'); }, (idx % 8) * 60);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.gal-card').forEach(function (c) { obs.observe(c); });
+
+  // Filtres
+  document.querySelectorAll('.gf-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.gf-btn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      var grp = btn.dataset.filter;
+      var count = 0;
+      document.querySelectorAll('.gal-card').forEach(function (c) {
+        var match = grp === 'all' || c.dataset.group === grp;
+        c.classList.toggle('hidden', !match);
+        if (match) count++;
+      });
+      if (countEl) countEl.textContent = count;
+    });
+  });
+
+  // Lightbox
+  var currentIndex = 1;
+  function visibleIndices() {
+    return Array.from(document.querySelectorAll('.gal-card:not(.hidden)')).map(function (c) { return +c.dataset.index; });
+  }
+  function openLightbox(i) {
+    currentIndex = i;
+    lbImg.src = '../assets/ts-m-' + i + '.webp';
+    lbImg.alt = 'Maillot TS – Modèle ' + i;
+    lbCap.textContent = 'Maillot TS — Modèle N°' + String(i).padStart(2,'0');
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+  function navLightbox(dir) {
+    var ids = visibleIndices(), pos = ids.indexOf(currentIndex);
+    openLightbox(ids[(pos + dir + ids.length) % ids.length]);
+  }
+  document.getElementById('gal-lb-close').addEventListener('click', closeLightbox);
+  document.getElementById('gal-lb-prev').addEventListener('click', function () { navLightbox(-1); });
+  document.getElementById('gal-lb-next').addEventListener('click', function () { navLightbox(+1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLightbox(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape')     closeLightbox();
+    if (e.key === 'ArrowLeft')  navLightbox(-1);
+    if (e.key === 'ArrowRight') navLightbox(+1);
+  });
+
+  // Swipe mobile
+  var startX = 0;
+  lbImg.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+  lbImg.addEventListener('touchend',   function (e) {
+    var dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) navLightbox(dx < 0 ? 1 : -1);
+  });
+})();
+
+/* ─── FORMULAIRE → WhatsApp (avec le panier) ─── */
+function sendContactF() {
+  var name    = document.getElementById('ff-name').value.trim();
+  var phone   = document.getElementById('ff-phone').value.trim();
+  var subject = document.getElementById('ff-subject').value;
+  var message = document.getElementById('ff-message').value.trim();
+  if (!name || !phone) { showToast('⚠️ Veuillez renseigner nom et téléphone.'); return; }
+  TSCart.send(
+    'Nom / Club : ' + name + '\n' +
+    'Téléphone : ' + phone + '\n' +
+    'Sujet : ' + (subject || 'Non précisé') +
+    (message ? '\nMessage : ' + message : '')
+  );
+}
+
+/* ─── BURGER ─── */
+var burger = document.getElementById('burger');
+var navEl   = document.getElementById('nav-links');
+burger.addEventListener('click', function () { navEl.classList.toggle('show'); });
+burger.addEventListener('keydown', function (e) { if (e.key === 'Enter') navEl.classList.toggle('show'); });
+
+/* ─── FILTRES CATALOGUE ─── */
+var sortSel = document.getElementById('sort-sel');
+var catSel  = document.getElementById('cat-sel');
+var pgrid   = document.getElementById('pgrid');
+// Prix réellement affiché (suit la variante choisie)
+function priceOf(card) {
+  var el = card.querySelector('.price');
+  var n = el ? parseInt(el.textContent.replace(/\D/g, ''), 10) : NaN;
+  return isNaN(n) ? null : n; // null = sur devis
+
+}
+function applyFilters() {
+  var cat  = catSel.value;
+  var sort = sortSel.value;
+  var cards = Array.from(pgrid.querySelectorAll('.product'));
+  cards.forEach(function (c) { c.style.display = (cat === 'all' || c.dataset.category === cat) ? '' : 'none'; });
+  var visible = cards.filter(function (c) { return c.style.display !== 'none'; });
+  visible.sort(function (a, b) {
+    var pa = priceOf(a), pb = priceOf(b);
+    if (sort !== 'asc' && sort !== 'desc') return (+a.dataset.ordre) - (+b.dataset.ordre); // ordre du catalogue
+    if (pa === null || pb === null) return (pa === null) - (pb === null); // « sur devis » à la fin
+    if (sort === 'asc')  return pa - pb;
+    if (sort === 'desc') return pb - pa;
+    return 0;
+  });
+  visible.forEach(function (c) { pgrid.appendChild(c); });
+  document.getElementById('prod-count').textContent = visible.length;
+}
+// Compteur juste dès l'ouverture de la page
+document.getElementById('prod-count').textContent = pgrid.querySelectorAll('.product').length;
+sortSel.addEventListener('change', applyFilters);
+catSel.addEventListener('change',  applyFilters);
+
+</script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>TS EQUIPEMENTS – Catalogue Basketball</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Catalogue Basketball TS EQUIPEMENTS – Ballons officiels, chaussures, maillots et chronomètres professionnels au Togo et en Afrique.">
+<meta property="og:title" content="TS EQUIPEMENTS – Catalogue Basketball">
+<meta property="og:description" content="Équipements Basketball haute performance. Lomé & Vogan, Togo.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TS EQUIPEMENTS">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://www.ts-equipements.com/pages/basketball.html">
+<meta property="og:image" content="https://www.ts-equipements.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c7a38">
+<link rel="canonical" href="https://www.ts-equipements.com/pages/basketball.html">
+<link rel="icon" href="../assets/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../css/basketball.css">
+<link rel="stylesheet" href="../css/mobile.css">
+</head>
+<body>
+
+<div class="toast" id="toast">✔ Produit ajouté au panier !</div>
+
+<!-- ════ HEADER ════ -->
+<header>
+  <div class="logo-box">
+    <img src="../assets/logo-ts-3d.webp" alt="Logo TS EQUIPEMENTS">
+    <!-- Marque : plaque [TS noir dans carré rouge][ÉQUIPEMENTS chrome 3D] + devise -->
+    <div class="ts-marque" role="img" aria-label="TS Équipements">
+      <div class="ts-plaque" aria-hidden="true"><span class="ts-box"><span class="ts-ts" data-t="TS">TS</span></span><span class="ts-eq" data-t="ÉQUIPEMENTS">ÉQUIPEMENTS</span></div>
+    </div>
+  </div>
+  <div class="burger" id="burger" role="button" tabindex="0" aria-label="Menu">
+    <div></div><div></div><div></div>
+  </div>
+  <nav>
+    <div class="nav-links" id="nav-links">
+      <a href="../index.html">🏠 Accueil</a>
+      <a href="football.html">⚽ Football</a>
+      <a href="basketball.html" class="active">🏀 Basketball</a>
+      <a href="../index.html#bestsellers">Top Ventes</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+    <button class="cart-btn" aria-label="Panier">🛒 Panier <span id="cart-count">0</span></button>
+  </nav>
+</header>
+
+<!-- ════ PAGE HERO ════ -->
+<section class="page-hero">
+  <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1600&q=80'); background-position:center;"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <span class="hero-tag">🏀 Discipline — Basketball</span>
+    <h1>CATALOGUE<br><span class="accent">BASKETBALL</span></h1>
+    <p>Ballons officiels, chaussures indoor haute performance, maillots et chronomètres Shot Clock professionnels.</p>
+    <div style="margin-top:28px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+      <a href="#catalogue" class="btn-primary">🏆 Voir les produits</a>
+      <a href="https://wa.me/22892747464" target="_blank" rel="noopener" class="btn-whatsapp">💬 Commander WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════ STATS ════ -->
+<div class="stats-strip">
+  <div class="stat-item"><h3>30+</h3><p>Modèles Basketball</p></div>
+  <div class="stat-item"><h3>FIBA</h3><p>Standard officiel</p></div>
+  <div class="stat-item"><h3>15+</h3><p>Pays livrés</p></div>
+  <div class="stat-item"><h3>200+</h3><p>Clubs équipés</p></div>
+</div>
+
+<!-- ════ CATALOGUE ════ -->
+<section class="section" id="catalogue" style="background:white;">
+  <div class="section-header">
+    <span class="eyebrow">Équipements Basketball</span>
+    <h2>NOS <span>PRODUITS</span></h2>
+    <p>Matériel pro pour salles indoor, terrains extérieurs et académies de basketball.</p>
+  </div>
+
+  <!-- FILTRES -->
+  <div class="filter-bar">
+    <select id="sort-sel" aria-label="Trier par">
+      <option value="default">Trier par popularité</option>
+      <option value="asc">Prix croissant</option>
+      <option value="desc">Prix décroissant</option>
+    </select>
+    <select id="cat-sel" aria-label="Catégorie">
+      <option value="all">Toutes catégories</option>
+      <option value="ballons">🏀 Ballons</option>
+      <option value="chaussures">👟 Chaussures</option>
+      <option value="maillots">👕 Maillots</option>
+      <option value="chronometres">⏱ Chronomètres</option>
+      <option value="accessoires">🎽 Accessoires</option>
+    </select>
+  </div>
+
+  <p class="cat-count">Affichage : <span id="prod-count"></span> produits</p>
+
+  <div class="product-grid" id="pgrid" data-catalogue="basketball" data-base="../">
+  </div><!-- /product-grid -->
+</section>
+
+<!-- ════ AVANTAGES ════ -->
+<div class="advantages-strip">
+  <div class="adv-item"><div class="adv-icon">🏅</div><h3>Standard FIBA</h3><p>Matériel officiel</p></div>
+  <div class="adv-item"><div class="adv-icon">🚚</div><h3>Livraison Afrique</h3><p>Rapide &amp; sécurisée</p></div>
+  <div class="adv-item"><div class="adv-icon">📱</div><h3>Paiement Mobile</h3><p>Mobile Money &amp; Carte</p></div>
+  <div class="adv-item"><div class="adv-icon">🤝</div><h3>Support Clubs</h3><p>Accompagnement équipes</p></div>
+</div>
+
+<!-- ════ CTA COMMANDE GROUPÉE ════ -->
+<section style="background:var(--green); padding:60px 5%; text-align:center;">
+  <h2 style="color:white; font-size:clamp(1.6rem,4vw,2.5rem); margin-bottom:12px;">ÉQUIPEZ VOTRE CLUB EN TOTALITÉ ?</h2>
+  <p style="color:rgba(255,255,255,.8); max-width:500px; margin:0 auto 28px;">Devis personnalisé pour académies, clubs et fédérations – livraison partout en Afrique.</p>
+  <a href="https://wa.me/22892747464" target="_blank" rel="noopener" class="btn-whatsapp" style="font-size:1.1rem; padding:16px 40px; display:inline-flex;">💬 Contacter via WhatsApp</a>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo-text">
+        <span class="fl-ts">TS</span><span class="fl-equip">EQUIPEMENTS</span>
+      </div>
+      <p>Leader en équipements Football &amp; Basketball au Togo. Matériel certifié, livraison rapide, service club.</p>
+      <p style="margin-top:16px; color:rgba(255,255,255,.2); font-size:.8rem;">© 2026 TS EQUIPEMENTS – Tous droits réservés</p>
+    </div>
+    <div>
+      <h4>Navigation</h4>
+      <a href="../index.html">Accueil</a>
+      <a href="football.html">Catalogue Football</a>
+      <a href="basketball.html">Catalogue Basketball</a>
+      <a href="../index.html#bestsellers">Top Ventes</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+    <div>
+      <h4>Lomé – Dagué</h4>
+      <p>📞 +228 92 74 74 64</p>
+      <p>📞 +228 98 69 68 61</p>
+    </div>
+    <div>
+      <h4>Vogan</h4>
+      <p>📞 +228 90 48 48 81</p>
+      <p>📞 +228 97 89 25 89</p>
+      <p style="margin-top:8px;"><a href="mailto:contact@tsequipements.com">✉️ contact@tsequipements.com</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>TS EQUIPEMENTS – Togo / Afrique</span>
+    <span><a href="#">Mentions légales</a> · <a href="#">Confidentialité</a></span>
+  </div>
+</footer>
+
+<!-- ════ SCRIPTS ════ -->
+<script src="../js/panier.js"></script>
+<script src="../js/catalogue.js"></script>
+<script src="../js/catalogue-rendu.js"></script>
+<script>
+/* ─── PANIER : géré par ../js/panier.js (commun aux 3 pages) ─── */
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(function () { t.classList.remove('show'); }, 2800);
+}
+
+/* ─── BURGER ─── */
+var burger = document.getElementById('burger');
+var navEl   = document.getElementById('nav-links');
+burger.addEventListener('click', function () { navEl.classList.toggle('show'); });
+burger.addEventListener('keydown', function (e) { if (e.key === 'Enter') navEl.classList.toggle('show'); });
+
+/* ─── FILTRES ─── */
+var sortSel = document.getElementById('sort-sel');
+var catSel  = document.getElementById('cat-sel');
+var grid    = document.getElementById('pgrid');
+// Prix réellement affiché (suit la variante choisie)
+function priceOf(card) {
+  var el = card.querySelector('.price');
+  var n = el ? parseInt(el.textContent.replace(/\D/g, ''), 10) : NaN;
+  return isNaN(n) ? null : n; // null = sur devis
+
+}
+function applyFilters() {
+  var cat   = catSel.value;
+  var sort  = sortSel.value;
+  var cards = Array.from(grid.querySelectorAll('.product'));
+  cards.forEach(function (c) {
+    c.style.display = (cat === 'all' || c.dataset.category === cat) ? '' : 'none';
+  });
+  var visible = cards.filter(function (c) { return c.style.display !== 'none'; });
+  visible.sort(function (a, b) {
+    var pa = priceOf(a), pb = priceOf(b);
+    if (sort !== 'asc' && sort !== 'desc') return (+a.dataset.ordre) - (+b.dataset.ordre); // ordre du catalogue
+    if (pa === null || pb === null) return (pa === null) - (pb === null); // « sur devis » à la fin
+    if (sort === 'asc')  return pa - pb;
+    if (sort === 'desc') return pb - pa;
+    return 0;
+  });
+  visible.forEach(function (c) { grid.appendChild(c); });
+  document.getElementById('prod-count').textContent = visible.length;
+}
+// Compteur juste dès l'ouverture de la page
+document.getElementById('prod-count').textContent = pgrid.querySelectorAll('.product').length;
+sortSel.addEventListener('change', applyFilters);
+catSel.addEventListener('change',  applyFilters);
+</script>
+</body>
+</html>

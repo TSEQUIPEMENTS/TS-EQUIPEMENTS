@@ -1,0 +1,383 @@
+/* Styles propres à la page accueil (extraits de la page HTML) */
+/* ── TAILLES RÉELLES ASSETS ── */
+.pi-sq{width:100%;height:206px;background:#f0f4f1;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.pi-sq img{width:206px;height:206px;object-fit:contain;transition:opacity .22s,transform .35s;}
+.pi-land{width:100%;height:155px;background:#f0f4f1;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.pi-land img{width:100%;max-width:206px;height:155px;object-fit:contain;transition:opacity .22s,transform .35s;}
+.pi-sq img:hover,.pi-land img:hover{transform:scale(1.06);}
+.img-fading{opacity:0 !important;}
+
+/* ── SÉLECTEUR ── */
+.model-sel{display:flex;flex-direction:column;gap:3px;margin:5px 0;}
+.model-sel label{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#64748b;}
+.model-sel select{padding:5px 8px;border-radius:4px;border:1px solid #dde3dd;font-size:.85rem;background:white;cursor:pointer;outline:none;}
+.model-sel select:focus{border-color:#0c7a38;}
+
+/* ── COLOR DOTS SURVÊTEMENT ── */
+.color-dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0;}
+.color-dot{width:20px;height:20px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:transform .2s,border-color .2s;}
+.color-dot:hover,.color-dot.active{border-color:#0c7a38;transform:scale(1.2);}
+
+/* ── BESTSELLERS STRIP ── */
+.bestsellers{background:#0a0a0a;padding:80px 0;overflow:hidden;}
+.bestsellers .section-header{padding:0 5%;}
+.bestsellers .section-header .eyebrow{color:#00e96a;}
+.bestsellers .section-header h2{color:white;}
+.bestsellers .section-header p{color:rgba(255,255,255,.5);}
+.scroll-track-wrap{position:relative;margin-top:40px;overflow:hidden;}
+.scroll-track-wrap::before,.scroll-track-wrap::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none;}
+.scroll-track-wrap::before{left:0;background:linear-gradient(to right,#0a0a0a,transparent);}
+.scroll-track-wrap::after{right:0;background:linear-gradient(to left,#0a0a0a,transparent);}
+.scroll-track{display:flex;gap:20px;padding:10px 40px;animation:scrollLeft 42s linear infinite;width:max-content;}
+.scroll-track:hover{animation-play-state:paused;}
+@keyframes scrollLeft{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.bs-card{flex-shrink:0;width:180px;background:#111a14;border-radius:8px;overflow:hidden;border:1px solid rgba(0,233,106,.12);transition:border-color .3s,transform .3s;}
+.bs-card:hover{border-color:rgba(0,233,106,.5);transform:translateY(-4px);}
+.bs-img{width:180px;height:180px;background:#1a241c;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.bs-img img{width:180px;height:180px;object-fit:contain;}
+.bs-label{padding:10px 12px;font-family:'Barlow Condensed',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.65);text-align:center;}
+
+/* ── GODASSES (SNEAKERS) SECTION ── */
+.godasses-section{background:#0d0d0d;padding:80px 0;overflow:hidden;}
+.godasses-section .section-header{padding:0 5%;}
+.godasses-section .section-header .eyebrow{color:#ff4d00;}
+.godasses-section .section-header h2{color:white;}
+.godasses-section .section-header h2 span{color:#ff4d00;}
+.godasses-section .section-header p{color:rgba(255,255,255,.5);}
+
+/* Brand filter tabs */
+.brand-tabs{display:flex;justify-content:center;gap:12px;margin-top:36px;padding:0 5%;flex-wrap:wrap;}
+.brand-tab{display:flex;align-items:center;gap:8px;padding:10px 24px;border-radius:50px;border:2px solid rgba(255,255,255,.15);background:transparent;color:rgba(255,255,255,.5);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.9rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .3s;}
+.brand-tab:hover{border-color:rgba(255,77,0,.5);color:rgba(255,255,255,.8);}
+.brand-tab.active{border-color:#ff4d00;background:#ff4d00;color:white;}
+.brand-tab .tab-count{background:rgba(255,255,255,.2);border-radius:20px;padding:2px 8px;font-size:.75rem;}
+.brand-tab.active .tab-count{background:rgba(0,0,0,.25);}
+
+/* Sneaker scroll track */
+.shoe-scroll-wrap{position:relative;margin-top:36px;overflow:hidden;}
+.shoe-scroll-wrap::before,.shoe-scroll-wrap::after{content:'';position:absolute;top:0;bottom:0;width:100px;z-index:2;pointer-events:none;}
+.shoe-scroll-wrap::before{left:0;background:linear-gradient(to right,#0d0d0d,transparent);}
+.shoe-scroll-wrap::after{right:0;background:linear-gradient(to left,#0d0d0d,transparent);}
+
+.shoe-track{display:flex;gap:18px;padding:12px 50px;width:max-content;transition:none;}
+.shoe-track.animate-adidas{animation:shoeScroll 55s linear infinite;}
+.shoe-track.animate-nike{animation:shoeScroll 48s linear infinite;}
+.shoe-track.animate-puma{animation:shoeScroll 28s linear infinite;}
+.shoe-track:hover{animation-play-state:paused;}
+@keyframes shoeScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+.shoe-card{flex-shrink:0;width:200px;background:#181818;border-radius:12px;overflow:hidden;border:1px solid rgba(255,77,0,.12);transition:border-color .3s,transform .3s;cursor:pointer;}
+.shoe-card:hover{border-color:rgba(255,77,0,.6);transform:translateY(-5px);}
+.shoe-img{width:200px;height:200px;background:#111;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.shoe-img img{width:200px;height:200px;object-fit:contain;transition:transform .4s;}
+.shoe-card:hover .shoe-img img{transform:scale(1.08);}
+.shoe-card-body{padding:10px 12px 14px;}
+.shoe-brand-badge{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:.65rem;font-weight:900;letter-spacing:2px;text-transform:uppercase;padding:2px 8px;border-radius:4px;margin-bottom:6px;}
+.shoe-brand-badge.adidas{background:rgba(0,180,255,.15);color:#00b4ff;}
+.shoe-brand-badge.nike{background:rgba(255,60,0,.15);color:#ff3c00;}
+.shoe-brand-badge.puma{background:rgba(0,220,100,.15);color:#00dc64;}
+.shoe-name{font-family:'Barlow Condensed',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:rgba(255,255,255,.7);line-height:1.3;}
+.shoe-cta{margin-top:8px;width:100%;padding:7px 0;border:none;border-radius:6px;background:#ff4d00;color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:1px;cursor:pointer;transition:background .2s;}
+.shoe-cta:hover{background:#ffd400;color:#000;}
+
+/* hidden tracks */
+.shoe-track[data-brand]{display:none;}
+.shoe-track[data-brand].active-track{display:flex;}
+
+/* ── SOCIAL STRIP ── */
+.social-section{background:#f0f5f1;padding:80px 0;overflow:hidden;}
+.social-section .section-header{padding:0 5%;}
+.social-scroll-wrap{position:relative;margin-top:40px;overflow:hidden;}
+.social-scroll-wrap::before,.social-scroll-wrap::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none;}
+.social-scroll-wrap::before{left:0;background:linear-gradient(to right,#f0f5f1,transparent);}
+.social-scroll-wrap::after{right:0;background:linear-gradient(to left,#f0f5f1,transparent);}
+.social-track{display:flex;gap:20px;padding:10px 40px;animation:scrollLeft 100s linear infinite;width:max-content;}
+.social-track:hover{animation-play-state:paused;}
+.social-card{flex-shrink:0;width:280px;border-radius:10px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.12);transition:transform .3s,box-shadow .3s;}
+.social-card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 16px 40px rgba(0,0,0,.2);}
+.social-card img{width:280px;height:200px;object-fit:cover;display:block;}
+.social-placeholder{width:280px;height:200px;background:#dde8e0;display:flex;align-items:center;justify-content:center;font-size:2rem;color:#0c7a38;}
+
+/* ── TS JERSEY GALLERY ── */
+.ts-gallery-section{background:#0a0a0a;padding:80px 0;}
+.ts-gallery-section .section-header{padding:0 5%;}
+.ts-gallery-section .section-header .eyebrow{color:#ffd400;}
+.ts-gallery-section .section-header h2{color:white;}
+.ts-gallery-section .section-header h2 span{color:#ffd400;}
+.ts-gallery-section .section-header p{color:rgba(255,255,255,.5);}
+.ts-gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;padding:40px 5% 0;}
+.ts-jersey-card{border-radius:10px;overflow:hidden;border:1px solid rgba(255,212,0,.15);box-shadow:0 6px 20px rgba(0,0,0,.4);transition:transform .3s,box-shadow .3s,border-color .3s;display:flex;flex-direction:column;background:#111;}
+.ts-jersey-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(255,212,0,.2);border-color:rgba(255,212,0,.5);}
+.ts-jersey-card img{width:100%;height:280px;object-fit:cover;display:block;}
+.ts-jersey-placeholder{width:100%;height:280px;background:#1a1a0a;display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:#ffd400;}
+/* card action zone */
+.ts-card-body{padding:10px 10px 12px;display:flex;flex-direction:column;gap:7px;flex:1;}
+.ts-card-label{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,212,0,.7);text-align:center;}
+.ts-card-controls{display:flex;gap:6px;align-items:center;}
+.ts-size-sel{flex:1;padding:5px 6px;border-radius:5px;border:1px solid rgba(255,212,0,.3);background:#1a1a0a;color:#ffd400;font-size:.8rem;outline:none;cursor:pointer;}
+.ts-size-sel:focus{border-color:#ffd400;}
+.ts-qty{width:46px;padding:5px 6px;border-radius:5px;border:1px solid rgba(255,212,0,.3);background:#1a1a0a;color:#ffd400;font-size:.8rem;outline:none;text-align:center;}
+.ts-add-btn{width:100%;padding:8px 0;border:none;border-radius:6px;background:#0c7a38;color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:1px;cursor:pointer;transition:background .2s;}
+.ts-add-btn:hover{background:#ffd400;color:#000;}
+@media(max-width:600px){.ts-gallery-grid{grid-template-columns:repeat(2,1fr);gap:12px;padding:28px 4% 0;}}
+
+
+.hero-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  line-height: 1;
+  /* Annule le style générique .hero h1 */
+  font-size: unset;
+  color: unset;
+}
+/* Ligne 1 : [TS][ÉQUIPEMENTS] côte à côte */
+.hero-brand-line1 {
+  display: inline-flex;
+  align-items: stretch;
+}
+/* "TS" : carré jaune, texte noir */
+.hb-ts {
+  background: #ffd400;
+  color: #000;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 900;
+  letter-spacing: 2px;
+  padding: 8px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+/* "ÉQUIPEMENTS" : rectangle noir, texte blanc */
+.hb-equip {
+  background: #111111;
+  color: #ffffff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 900;
+  letter-spacing: 3px;
+  padding: 8px 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+/* Ligne 2 : "FOOTBALL & BASKET" en jaune */
+.hb-sport {
+  color: #ffd400;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(1.1rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+}
+
+/* ── HEADER LOGO BADGE ── */
+/* "TS" badge jaune/noir dans le header */
+.lt-ts {
+  background: #ffd400;
+  color: #000;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  padding: 2px 7px;
+  margin-right: 5px;
+  display: inline-block;
+  line-height: 1.5;
+}
+/* "EQUIPEMENTS" texte blanc normal */
+.lt-equip {
+  color: #ffffff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 1.1rem;
+  letter-spacing: 3px;
+}
+
+/* ── FOOTER LOGO BADGE ── */
+.fl-ts {
+  background: #ffd400;
+  color: #000;
+  font-weight: 900;
+  padding: 1px 6px;
+  margin-right: 4px;
+  display: inline-block;
+}
+.fl-equip {
+  color: #ffffff;
+  letter-spacing: 3px;
+}
+
+/* ── RESPONSIVE hero brand ── */
+@media (max-width: 560px) {
+  .hb-ts, .hb-equip {
+    font-size: clamp(1.8rem, 9vw, 2.8rem);
+    padding: 6px 12px;
+  }
+  .hb-sport {
+    font-size: clamp(0.85rem, 4vw, 1.1rem);
+    letter-spacing: 3px;
+  }
+  .lt-ts, .lt-equip { font-size: 0.85rem; }
+}
+
+/* ── MODAL PANIER ── */
+
+/* ── PRODUITS PHARES – qty row ── */
+.prod-qty-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.prod-qty-label{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#64748b;}
+.prod-qty-input{width:58px;padding:5px 8px;border-radius:5px;border:1px solid #dde3dd;font-size:.85rem;background:white;outline:none;text-align:center;}
+.prod-qty-input:focus{border-color:#0c7a38;}
+.product-add-btn{background:#0c7a38 !important;transition:background .2s !important;}
+.product-add-btn:hover{background:#ffd400 !important;color:#000 !important;}
+
+/* ── L'HISTOIRE TS (devanture + fondateur) ── */
+.histoire-section { background: white; padding: 80px 5%; }
+.histoire-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: center;
+}
+.histoire-photo { margin: 0; position: relative; }
+.histoire-photo img {
+  display: block; width: 100%; height: auto; border-radius: 10px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.18);
+  border-bottom: 4px solid var(--green);
+}
+.histoire-photo figcaption {
+  margin-top: 12px; font-size: .85rem; color: var(--gray); text-align: center;
+}
+.histoire-text .eyebrow {
+  font-family: 'Barlow Condensed', sans-serif; font-size: .75rem; font-weight: 700;
+  letter-spacing: 4px; text-transform: uppercase; color: var(--green);
+}
+.histoire-text h2 {
+  font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; color: var(--black);
+  line-height: 1; margin: 10px 0 18px;
+}
+.histoire-text h2 span { color: var(--green); }
+.histoire-text > p { color: #444; font-size: 1.05rem; line-height: 1.7; }
+.histoire-quote {
+  margin: 26px 0 0; padding: 18px 22px; background: var(--bg-light);
+  border-left: 4px solid var(--yellow); border-radius: 0 8px 8px 0;
+}
+.histoire-quote p {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 1.45rem; font-weight: 700;
+  font-style: italic; color: var(--black); line-height: 1.2;
+}
+.histoire-quote cite { display: block; margin-top: 8px; font-style: normal; font-size: .85rem; color: var(--gray); }
+.histoire-quote a { color: var(--green); font-weight: 700; text-decoration: none; }
+.histoire-quote a:hover { text-decoration: underline; }
+@media (max-width: 900px) {
+  .histoire-inner { grid-template-columns: 1fr; gap: 32px; }
+  .histoire-section { padding: 60px 5%; }
+}
+
+/* Lien itinéraire Google Maps (fonctionne même si la carte ne s'affiche pas) */
+.btn-maps { display:inline-flex; align-items:center; gap:6px; margin-left:8px; padding:10px 18px; font-size:.85rem; font-weight:700;
+  border:2px solid var(--green); color:var(--green); border-radius:50px; text-decoration:none; }
+.btn-maps:hover { background:var(--green); color:#fff; }
+.store-info p:has(.btn-maps) { flex-wrap: wrap; }
+@media (max-width:480px){ .store-info p:has(.btn-maps) > a { flex: 1 1 100%; justify-content: center; margin: 0; } }
+
+/* Encadré presse (Forum de la Semaine) */
+.histoire-presse { margin-top: 26px; padding: 20px 22px; background: var(--bg-light); border-left: 4px solid var(--yellow); border-radius: 0 8px 8px 0; }
+.histoire-presse-label { display: block; font-size: .72rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--green); margin-bottom: 10px; }
+.histoire-presse .histoire-quote { margin: 0; padding: 0; background: none; border: 0; }
+.histoire-resume { margin-top: 12px; color: #444; font-size: .95rem; line-height: 1.65; }
+.histoire-source { margin-top: 12px; font-size: .8rem; color: var(--gray); line-height: 1.5; }
+.histoire-source a { color: var(--green); font-weight: 700; text-decoration: none; word-break: break-word; }
+.histoire-source a:hover { text-decoration: underline; }
+
+/* =====================================================
+   TS FESTIVAL 2026 – vie sociale récente
+   ===================================================== */
+.festival-section{position:relative;background:radial-gradient(1200px 600px at 85% -10%,rgba(12,122,56,.35),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(255,214,0,.12),transparent 60%),#070907;color:#fff;padding:96px 5% 104px;overflow:hidden;}
+.festival-section::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:56px 56px;pointer-events:none;mask-image:linear-gradient(to bottom,#000,transparent 70%);}
+.fx-inner{position:relative;max-width:1240px;margin:0 auto;}
+.fx-header{text-align:center;max-width:760px;margin:0 auto 44px;}
+.fx-eyebrow{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#ffd600;border:1px solid rgba(255,214,0,.35);border-radius:50px;padding:6px 14px;margin-bottom:16px;}
+.fx-header h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.4rem,6vw,4.4rem);font-weight:900;letter-spacing:1px;line-height:1;margin:0 0 14px;}
+.fx-header h2 span{background:linear-gradient(90deg,#ffd600,#3ddc84);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.fx-header p{color:rgba(255,255,255,.72);font-size:1.05rem;line-height:1.7;}
+
+.fx-item{position:relative;margin:0;border-radius:14px;overflow:hidden;background:#111;cursor:zoom-in;outline:none;box-shadow:0 10px 30px rgba(0,0,0,.45);isolation:isolate;}
+.fx-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .4s;}
+.fx-item:hover img,.fx-item:focus-visible img{transform:scale(1.05);}
+.fx-item:focus-visible{box-shadow:0 0 0 3px #ffd600,0 10px 30px rgba(0,0,0,.45);}
+.fx-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;font-size:.82rem;font-weight:600;line-height:1.35;background:linear-gradient(to top,rgba(0,0,0,.85),transparent);transform:translateY(6px);opacity:.92;transition:transform .3s,opacity .3s;}
+.fx-item:hover figcaption{transform:none;opacity:1;}
+
+.fx-hero{aspect-ratio:16/9;border-radius:20px;border:1px solid rgba(255,214,0,.25);}
+.fx-hero img{object-position:center 30%;}
+.fx-hero-overlay{position:absolute;left:0;right:0;bottom:0;padding:70px 28px 24px;background:linear-gradient(to top,rgba(0,0,0,.88),transparent);}
+.fx-hero-badge{display:inline-block;background:#ffd600;color:#000;font-weight:900;font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;padding:8px 14px;border-radius:6px;}
+.fx-hero-overlay p{margin-top:10px;font-family:'Barlow Condensed',sans-serif;font-size:clamp(1.2rem,2.6vw,1.9rem);font-weight:800;}
+
+.fx-chips{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:28px 0 64px;padding:0;}
+.fx-chips li{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:50px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-weight:700;font-size:.88rem;}
+.fx-chips span{font-size:1.1rem;}
+
+.fx-chapter{margin-top:64px;}
+.fx-chapter-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:22px;max-width:760px;}
+.fx-num{font-family:'Barlow Condensed',sans-serif;font-size:3rem;font-weight:900;line-height:.9;color:transparent;-webkit-text-stroke:1.5px #ffd600;}
+.fx-chapter-head h3{font-family:'Barlow Condensed',sans-serif;font-size:1.9rem;font-weight:900;text-transform:uppercase;letter-spacing:.5px;margin:0 0 6px;}
+.fx-chapter-head p{color:rgba(255,255,255,.68);line-height:1.6;}
+
+.fx-grid{display:grid;gap:14px;}
+.fx-grid-2{grid-template-columns:repeat(2,1fr);}
+.fx-grid-2 .fx-item{aspect-ratio:4/3;}
+.fx-grid-2 .fx-item img{object-position:center 28%;}
+.fx-mosaic{grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;}
+.fx-mosaic .fx-wide{grid-column:span 2;grid-row:span 2;}
+.fx-teams{grid-template-columns:repeat(5,1fr);}
+.fx-teams .fx-item{aspect-ratio:3/4;}
+.fx-teams .fx-item img{object-position:center 40%;}
+.fx-podium{grid-template-columns:2fr 1fr 1fr;grid-auto-rows:420px;}
+.fx-podium .fx-tall img{object-position:center 30%;}
+
+.fx-cta{margin-top:72px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:28px 32px;border-radius:18px;background:linear-gradient(120deg,#0c7a38,#0a5a2a);box-shadow:0 20px 50px rgba(12,122,56,.35);}
+.fx-cta h3{font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;font-weight:900;text-transform:uppercase;margin:0 0 4px;}
+.fx-cta p{color:rgba(255,255,255,.85);}
+.fx-cta-btn{display:inline-flex;align-items:center;gap:8px;background:#ffd600;color:#000;font-weight:900;letter-spacing:1px;text-transform:uppercase;text-decoration:none;padding:14px 24px;border-radius:50px;white-space:nowrap;transition:transform .2s,box-shadow .2s;}
+.fx-cta-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,214,0,.35);}
+
+@media (max-width:980px){
+  .fx-teams{grid-template-columns:repeat(3,1fr);}
+  .fx-mosaic{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px;}
+  .fx-podium{grid-template-columns:1fr 1fr;grid-auto-rows:auto;}
+  .fx-podium .fx-wide{grid-column:1/-1;aspect-ratio:16/9;}
+  .fx-podium .fx-tall{aspect-ratio:3/4;}
+}
+@media (max-width:600px){
+  .festival-section{padding:72px 4% 80px;}
+  .fx-hero{aspect-ratio:4/3;border-radius:14px;}
+  .fx-hero-overlay{padding:50px 16px 16px;}
+  .fx-chips{margin-bottom:40px;}
+  .fx-chapter{margin-top:48px;}
+  .fx-num{font-size:2.3rem;}
+  .fx-chapter-head h3{font-size:1.5rem;}
+  .fx-grid{gap:10px;}
+  .fx-grid-2{grid-template-columns:1fr;}
+  .fx-teams{grid-template-columns:repeat(2,1fr);}
+  .fx-teams .fx-item:last-child{grid-column:1/-1;aspect-ratio:4/3;}
+  .fx-mosaic{grid-auto-rows:150px;}
+  .fx-item figcaption{font-size:.74rem;padding:20px 10px 8px;}
+  .fx-cta{padding:22px;}
+  .fx-cta-btn{width:100%;justify-content:center;}
+}
+
+/* Visionneuse plein écran */
+.fx-lightbox{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.97);padding:56px 16px 72px;}
+.fx-lightbox.open{display:flex;}
+.fx-lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6);}
+.fx-lb-cap{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#fff;font-weight:600;font-size:.95rem;padding:0 70px;}
+.fx-lb-count{position:absolute;top:18px;left:20px;color:rgba(255,255,255,.7);font-size:.85rem;font-weight:700;letter-spacing:1px;}
+.fx-lb-btn{position:absolute;border:0;background:rgba(255,255,255,.1);color:#fff;width:48px;height:48px;border-radius:50%;font-size:1.6rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;}
+.fx-lb-btn:hover{background:#ffd600;color:#000;}
+.fx-lb-close{top:12px;right:14px;}
+.fx-lb-prev{left:14px;top:50%;transform:translateY(-50%);}
+.fx-lb-next{right:14px;top:50%;transform:translateY(-50%);}
+@media (max-width:600px){.fx-lb-prev,.fx-lb-next{top:auto;bottom:10px;transform:none;}.fx-lb-cap{bottom:70px;padding:0 16px;}}
